@@ -1,0 +1,111 @@
+{
+  "title": "Never Feed The Stray",
+  "seed": 23,
+  "mood": "suspense",
+  "narratorVoice": "storyteller",
+  "targetDuration": 20,
+  "characters": ["noah", "pete", "rex", "titan"],
+  "captionStyle": "yellow",
+  "scenes": [
+    {
+      "environment": "village", "envSeed": 23, "envOptions": { "clearRoad": true },
+      "lighting": "day", "ambience": "birds", "music": "suspense",
+      "props": [
+        { "id": "h1", "type": "house", "at": [3.0, -14], "ry": -0.3, "scale": 1.2, "wall": "#ffd36e", "roof": "#e2453c" },
+        { "id": "c1", "type": "crates", "at": [-2.6, -3] }
+      ],
+      "cast": [{ "id": "noah", "at": [0, 2], "face": 180 }, { "id": "rex", "at": [1.5, -22], "face": 0 }],
+      "beats": [
+        {
+          "line": { "speaker": "narrator", "text": "What happens if you feed a stray monster?" },
+          "camera": [
+            { "type": "groundLow", "target": [1.5, 3, -18], "at": 0, "end": 0.55, "from": { "angle": -6, "dist": 12, "height": -2.4, "lookY": 2.5, "fov": 68 }, "to": { "angle": 4, "dist": 10.5, "height": -2.4, "lookY": 3.0, "fov": 66 }, "scale": false },
+            { "type": "faceClose", "target": "noah", "at": 0.55, "end": 1 }
+          ],
+          "actions": [
+            { "char": "rex", "action": "sniff", "at": 0, "end": 1 },
+            { "char": "noah", "action": "idle", "at": 0, "end": 0.55, "expr": "happy", "face": "back" },
+            { "char": "noah", "action": "scared", "at": 0.55, "end": 1, "expr": "surprised", "face": "front" }
+          ],
+          "emotes": [{ "char": "noah", "icon": "?", "when": 0.6, "dur": 1 }]
+        },
+        {
+          "line": { "speaker": "narrator", "text": "Noah gave it one snack." },
+          "camera": [
+            { "type": "medium", "target": ["noah"], "at": 0, "end": 0.5, "from": { "angle": 160, "dist": 6, "height": 0.4, "lookY": 1.4 }, "to": { "angle": 168, "dist": 5.5, "height": 0.4, "lookY": 1.8 } },
+            { "type": "lowAngle", "target": "rex", "at": 0.5, "end": 1 }
+          ],
+          "actions": [
+            { "char": "noah", "action": "point", "at": 0, "end": 1, "expr": "happy", "face": "rex" },
+            { "char": "rex", "action": "walk", "move": [1.0, -10], "at": 0, "end": 0.7 },
+            { "char": "rex", "action": "idle", "at": 0.7, "end": 1 }
+          ],
+          "sfx": [{ "name": "pop", "when": 0.2 }, { "name": "stomp", "when": 0.45 }]
+        }
+      ]
+    },
+    {
+      "environment": "village", "envSeed": 23, "envOptions": { "clearRoad": true }, "transition": "cut",
+      "lighting": "sunset", "ambience": "wind", "music": "comedy",
+      "props": [
+        { "id": "h1", "type": "house", "at": [3.0, -14], "ry": -0.3, "scale": 1.2, "wall": "#ffd36e", "roof": "#e2453c" },
+        { "id": "c1", "type": "crates", "at": [-2.6, -3] }
+      ],
+      "cast": [{ "id": "noah", "at": [-0.5, 3], "face": 0 }, { "id": "pete", "at": [-2.5, 4.5], "face": 60 }, { "id": "rex", "at": [1.0, -8], "face": 0 }],
+      "beats": [
+        {
+          "line": { "speaker": "narrator", "text": "Now it follows him everywhere." },
+          "camera": [
+            { "type": "track", "target": "noah", "at": 0, "end": 0.5 },
+            { "type": "groundLow", "target": [1, 3, -6], "at": 0.5, "end": 1, "from": { "angle": 20, "dist": 10, "height": -2, "lookY": 2.6, "fov": 66 }, "to": { "angle": 28, "dist": 9.5, "height": -2, "lookY": 3.0, "fov": 64 }, "scale": false }
+          ],
+          "actions": [
+            { "char": "noah", "action": "walk", "move": [-0.5, 6], "at": 0, "end": 1, "expr": "scared" },
+            { "char": "rex", "action": "walk", "move": [0.8, -2], "at": 0, "end": 1 }
+          ],
+          "destroy": [{ "prop": "h1", "when": 0.55, "dir": 1 }],
+          "fx": [{ "type": "debris", "at": [3, 1, -14], "when": 0.55, "shake": 0.7 }]
+        },
+        {
+          "line": { "speaker": "pete", "text": "You fed it? Now it will never leave." },
+          "camera": [
+            { "type": "medium", "target": ["pete", "noah"], "at": 0, "end": 1 }
+          ],
+          "actions": [
+            { "char": "pete", "action": "talk", "at": 0, "end": 0.7, "expr": "angry", "face": "noah" },
+            { "char": "pete", "action": "facepalm", "at": 0.7, "end": 1, "expr": "sad" },
+            { "char": "noah", "action": "shrug", "at": 0.2, "end": 1, "expr": "confused", "face": "pete" }
+          ],
+          "emotes": [{ "char": "pete", "icon": "anger", "when": 0.1, "dur": 1.2 }]
+        }
+      ]
+    },
+    {
+      "environment": "village", "envSeed": 23, "envOptions": { "clearRoad": true }, "transition": "flash",
+      "lighting": "storm", "weather": "storm", "ambience": "storm", "music": "suspense", "lightningStart": 0.3,
+      "props": [
+        { "id": "h1", "type": "house", "at": [3.0, -14], "ry": -0.3, "scale": 1.2, "wall": "#ffd36e", "roof": "#e2453c", "collapseT": -10 }
+      ],
+      "cast": [{ "id": "noah", "at": [-0.5, 6], "face": 180 }, { "id": "pete", "at": [-2.5, 6.5], "face": 180 }, { "id": "rex", "at": [0.8, -2], "face": 180 }, { "id": "titan", "at": [-6, -50], "face": 10 }],
+      "beats": [
+        {
+          "line": { "speaker": "narrator", "text": "Then its mom came looking for it." },
+          "camera": [
+            { "type": "closeup", "target": "rex", "at": 0, "end": 0.3, "from": { "angle": 200 }, "to": { "angle": 210 } },
+            { "type": "reveal", "target": [-5, 11, -46], "at": 0.3, "end": 0.65, "from": { "angle": 3, "dist": 59, "height": -9.2, "lookY": -4, "fov": 50 }, "to": { "angle": 4, "dist": 61, "height": -9.4, "lookY": 0, "fov": 56 }, "scale": false },
+            { "type": "groundLow", "target": "titan", "at": 0.65, "end": 1, "from": { "angle": 8, "dist": 9, "height": -2.2, "lookY": 0.5, "fov": 55 }, "to": { "angle": 4, "dist": 7, "height": -2.0, "lookY": 0.6, "fov": 52 } }
+          ],
+          "actions": [
+            { "char": "rex", "action": "roar", "at": 0, "end": 0.35 },
+            { "char": "rex", "action": "run", "move": [-4, -30], "at": 0.35, "end": 1 },
+            { "char": "noah", "action": "scared", "at": 0, "end": 1, "expr": "scared", "face": "back" },
+            { "char": "pete", "action": "scared", "at": 0, "end": 1, "expr": "surprised", "face": "back" },
+            { "char": "titan", "action": "roar", "at": 0.45, "end": 1 }
+          ],
+          "sfx": [{ "name": "sting", "when": 0.3, "gain": 1 }, { "name": "heartbeat", "when": 0.05, "gain": 0.7 }],
+          "emotes": [{ "char": "noah", "icon": "!?", "when": 0.35, "dur": 1.4 }]
+        }
+      ]
+    }
+  ]
+}

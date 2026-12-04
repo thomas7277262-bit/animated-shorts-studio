@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Character } from './character.js';
 import { BlockCharacter } from './blocky.js';
+import { ToonCharacter } from './toon.js';
 import { Creature, evalCreatureAction, blendCreaturePose } from './creature.js';
 import { applyLighting, Weather } from './atmosphere.js';
 import { buildProp } from './environments/props.js';
@@ -76,7 +77,7 @@ export class StoryPlayer {
 
     this.characters = {};
     for (const [id, spec] of Object.entries(timeline.characters)) {
-      const c = spec.kind === 'creature' ? new Creature(spec) : spec.style === 'blocky' ? new BlockCharacter(spec) : new Character(spec);
+      const c = spec.kind === 'creature' ? new Creature(spec) : spec.style === 'toon' ? new ToonCharacter(spec) : spec.style === 'blocky' ? new BlockCharacter(spec) : new Character(spec);
       c.root.visible = false;
       this.characters[id] = c;
       this.scene.add(c.root);

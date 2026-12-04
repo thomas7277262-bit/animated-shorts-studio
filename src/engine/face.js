@@ -25,13 +25,14 @@ export function createFaceCanvas() {
 
 // state: { expr, blink (0 open..1 closed), mouth (0..1 talk openness), lookX, lookY }
 export function faceKey(spec, s) {
-  if (spec.mask) return `mask|${s.expr === 'angry' ? 'a' : 'n'}`;
+  if (spec.mask) return `mask|${s.expr}|${Math.round(s.blink * 3)}`;
   return `${spec.skin || ''}|${s.expr}|${Math.round(s.blink * 4)}|${Math.round(s.mouth * 6)}|${Math.round(s.lookX * 4)}|${Math.round(s.lookY * 4)}`;
 }
 
 export function drawFace(canvas, spec, s) {
   const g = canvas.getContext('2d');
   if (spec.mask) { drawMask(g, spec, s); return; }
+  if (spec.style === 'toon') { drawToonFace(g, spec, s); return; }
   g.fillStyle = spec.skin || '#ffffff';
   g.fillRect(0, 0, W, H);
   g.lineCap = 'round';
@@ -298,6 +299,9 @@ function drawMask(g, spec, s) {
   // brow ridge
   g.strokeStyle = 'rgba(30,34,40,0.7)'; g.lineWidth = 0.03 * S;
   g.beginPath(); g.moveTo(...P(-0.5, 0.3)); g.quadraticCurveTo(...P(0, angry ? 0.18 : 0.26), ...P(0.5, 0.3)); g.stroke();
+  if (spec.style === 'toon') {
+    drawToonMaskEyes(g, s, ink);
+  } else {
   // eye slits (glow added in 3D)
   g.fillStyle = ink;
   for (const sx of [-1, 1]) {
@@ -307,6 +311,7 @@ function drawMask(g, spec, s) {
     g.lineTo(...P(sx * 0.44, 0.1));
     g.lineTo(...P(sx * 0.12, 0.07));
     g.closePath(); g.fill();
+  }
   }
   // nose ridge
   g.strokeStyle = 'rgba(30,34,40,0.45)'; g.lineWidth = 0.02 * S;
@@ -330,4 +335,114 @@ function drawMask(g, spec, s) {
     }
   }
   void cx0;
+}
+
+// ---------------------------------------------------------------------------
+// Storybook-toon face: big white eyes with small pupils, heavy brows, a thin
+// expressive mouth. Coordinates are radians on the head like the rest.
+const BROW = {
+  neutral: [0, 0], happy: [0.04, 0.02], laugh: [0.05, 0.03], sad: [0.1, 0.03], angry: [-0.12, -0.03], surprised: [0.02, 0.1],
+  scared: [0.12, 0.08], smug: [-0.04, -0.01], confused: [0.06, 0.03], determined: [-0.08, -0.02], sleepy: [0, -0.03], love: [0.04, 0.03], cry: [0.12, 0.03], dizzy: [0, 0.04],
+};
+export function drawToonFace(g, spec, s) {
+  const skin = spec.skin || '#f0c49c';
+  g.fillStyle = skin; g.fillRect(0, 0, W, H);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const ink = '#1d1712';
+  const expr = s.expr || 'neutral';
+  const blink = Math.max(s.blink || 0, expr === 'sleepy' ? 0.5 : 0);
+  // soft cheek shading under the eyes
+  g.fillStyle = 'rgba(160,80,60,0.10)';
+  for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(...P(sx * 0.36, -0.22), 0.1 * S, 0.05 * S, 0, 0, Math.PI * 2); g.fill(); }
+  if (spec.scar) drawScar(g, spec.scar === 'heavy');
+  const ex = 0.23, ey = 0.02, rx = 0.2, ry = 0.23;
+  const lidTop = { angry: 0.45, determined: 0.35, smug: 0.5, sleepy: 0.55, sad: 0.25, neutral: spec.eyeStyle === 'sleepy' ? 0.3 : 0.12 }[expr] ?? 0.08;
+  for (const sx of [-1, 1]) {
+    const [cx, cy] = P(sx * ex, ey);
+    const RX = rx * S, RY = ry * S;
+    g.save();
+    g.beginPath(); g.ellipse(cx, cy, RX, RY, 0, 0, Math.PI * 2);
+    g.fillStyle = '#ffffff'; g.fill();
+    g.clip();
+    // pupil
+    const small = expr === 'scared' || expr === 'surprised';
+    const pr = (small ? 0.04 : 0.052) * S;
+    const lx = (s.lookX || 0) * 0.05 * S - sx * 0.012 * S, ly = -(s.lookY || 0) * 0.05 * S;
+    g.fillStyle = spec.iris || '#3a2414';
+    if (!small) { g.beginPath(); g.arc(cx + lx, cy + ly + 0.01 * S, pr * 1.55, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = ink; g.beginPath(); g.arc(cx + lx, cy + ly + 0.01 * S, pr, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx + lx - pr * 0.4, cy + ly - pr * 0.3, pr * 0.35, 0, Math.PI * 2); g.fill();
+    // eyelid (skin) from the top; angry/sad tilt it
+    const lid = Math.min(1, lidTop + blink * (1 - lidTop));
+    const tilt = expr === 'angry' || expr === 'determined' ? -0.4 : expr === 'sad' || expr === 'cry' ? 0.4 : 0;
+    const yIn = cy - RY + lid * 2 * RY + tilt * RY * 0.6, yOut = cy - RY + lid * 2 * RY - tilt * RY * 0.6;
+    g.fillStyle = skin;
+    g.beginPath();
+    g.moveTo(cx - RX * 1.2, cy - RY * 1.3); g.lineTo(cx + RX * 1.2, cy - RY * 1.3);
+    g.lineTo(cx + RX * 1.2, sx > 0 ? yOut : yIn); g.lineTo(cx - RX * 1.2, sx > 0 ? yIn : yOut);
+    g.closePath(); g.fill();
+    if (lid > 0.05) { g.strokeStyle = ink; g.lineWidth = 0.022 * S; g.beginPath(); g.moveTo(cx - RX * 1.2, sx > 0 ? yIn : yOut); g.lineTo(cx + RX * 1.2, sx > 0 ? yOut : yIn); g.stroke(); }
+    g.restore();
+    g.strokeStyle = ink; g.lineWidth = 0.016 * S;
+    g.beginPath(); g.ellipse(cx, cy, RX, RY, 0, 0, Math.PI * 2); g.stroke();
+    // lower lid crease for tired / determined characters
+    if (spec.eyeStyle === 'sleepy' || spec.eyeStyle === 'tired') { g.lineWidth = 0.01 * S; g.beginPath(); g.ellipse(cx, cy + RY * 0.9, RX * 0.7, RY * 0.25, 0, 0.2, Math.PI - 0.2); g.stroke(); }
+  }
+  // brows: thick dark strokes
+  const [tilt, lift] = BROW[expr] || BROW.neutral;
+  g.strokeStyle = spec.browColor || spec.hair || ink;
+  g.lineWidth = (spec.brows === 'thin' ? 0.03 : spec.brows === 'bushy' ? 0.06 : 0.045) * S;
+  for (const sx of [-1, 1]) {
+    const l2 = lift + (expr === 'confused' ? sx * 0.05 : 0);
+    const inner = P(sx * 0.08, 0.33 + l2 + tilt), outer = P(sx * 0.4, 0.33 + l2 - tilt * 0.4);
+    const mid = P(sx * 0.24, 0.37 + l2 + tilt * 0.3);
+    g.beginPath(); g.moveTo(...inner); g.quadraticCurveTo(...mid, ...outer); g.stroke();
+  }
+  // nose hint
+  g.strokeStyle = 'rgba(120,60,40,0.45)'; g.lineWidth = 0.014 * S;
+  g.beginPath(); g.moveTo(...P(-0.035, -0.2)); g.quadraticCurveTo(...P(0, -0.235), ...P(0.035, -0.2)); g.stroke();
+  // mouth
+  const open = Math.min(1, Math.max(0, s.mouth || 0));
+  const [mx, my] = P(0, -0.34);
+  const w = 0.15 * S;
+  g.strokeStyle = ink; g.lineWidth = 0.024 * S;
+  const curve = { happy: 0.6, laugh: 0.8, love: 0.6, smug: 0.3, sad: -0.5, cry: -0.6, angry: -0.35, scared: -0.2, determined: -0.1, confused: 0.05 }[expr] ?? 0;
+  if (open > 0.08 || expr === 'laugh' || expr === 'surprised' || expr === 'scared') {
+    const oh = w * (0.25 + open * 0.55 + (expr === 'surprised' ? 0.3 : 0));
+    g.fillStyle = '#3b1416';
+    g.beginPath();
+    if (expr === 'surprised') g.ellipse(mx, my, w * 0.4, oh, 0, 0, Math.PI * 2);
+    else { g.moveTo(mx - w, my - curve * w * 0.2); g.quadraticCurveTo(mx, my + oh * 2 * (curve >= 0 ? 1 : 0.5), mx + w, my - curve * w * 0.2); g.quadraticCurveTo(mx, my - oh * 0.3 - (curve < 0 ? oh : 0), mx - w, my - curve * w * 0.2); }
+    g.closePath(); g.fill(); g.stroke();
+  } else {
+    const sideX = expr === 'smug' ? 0.25 : 0;
+    g.beginPath();
+    g.moveTo(mx - w, my - curve * w * 0.45 + sideX * w * 0.4);
+    g.quadraticCurveTo(mx, my + curve * w * 0.55, mx + w, my - curve * w * 0.45 - sideX * w * 0.4);
+    g.stroke();
+  }
+  if (expr === 'cry' || expr === 'sad') {
+    g.fillStyle = 'rgba(90,170,255,0.9)';
+    g.beginPath(); g.ellipse(...P(0.27, -0.12), 0.025 * S, 0.045 * S, 0, 0, Math.PI * 2); g.fill();
+  }
+}
+
+function drawToonMaskEyes(g, s, ink) {
+  const expr = s.expr || 'neutral';
+  const angry = expr === 'angry' || expr === 'determined';
+  for (const sx of [-1, 1]) {
+    const [cx, cy] = P(sx * 0.21, 0.1);
+    // dark socket
+    g.fillStyle = ink;
+    g.beginPath();
+    g.moveTo(...P(sx * 0.05, angry ? 0.13 : 0.17)); g.lineTo(...P(sx * 0.38, 0.19)); g.lineTo(...P(sx * 0.36, 0.03)); g.lineTo(...P(sx * 0.07, 0.03));
+    g.closePath(); g.fill();
+    // eye inside
+    const lid = Math.min(1, (angry ? 0.35 : 0.15) + (s.blink || 0));
+    g.save();
+    g.beginPath(); g.ellipse(cx, cy, 0.12 * S, 0.055 * S * (1 - lid * 0.8), 0, 0, Math.PI * 2);
+    g.fillStyle = '#ffffff'; g.fill(); g.clip();
+    g.fillStyle = ink; g.beginPath(); g.arc(cx - sx * 0.01 * S, cy, 0.03 * S, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
 }

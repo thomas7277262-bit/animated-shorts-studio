@@ -8,10 +8,11 @@ import { buildTimeline } from '../src/story/timeline.js';
 import { DEMO_GIANT } from '../src/story/demo-giant.js';
 import { DOOM_HISTORY } from '../src/story/doom-history.js';
 import { TOON_TEST } from '../src/story/toon-test.js';
+import { themeSample } from '../src/story/theme-samples.js';
 import { serveDir, CHROME_ARGS } from '../render/frames.js';
 
 const [name = 'doom', out = 'output/snaps', size = '960x540', ...rest] = process.argv.slice(2);
-const sb = { doom: DOOM_HISTORY, giant: DEMO_GIANT, toontest: TOON_TEST }[name];
+const sb = name.startsWith('theme:') ? themeSample(name.slice(6)) : { doom: DOOM_HISTORY, giant: DEMO_GIANT, toontest: TOON_TEST }[name];
 const [W, H] = size.split('x').map(Number);
 fs.mkdirSync(out, { recursive: true });
 const tl = buildTimeline(sb, { width: W, height: H });

@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import { Character } from './character.js';
 import { BlockCharacter } from './blocky.js';
-import { ToonCharacter } from './toon.js';
+import { ToonCharacter, setToonTheme } from './toon.js';
+import { getTheme, GradeShader } from './themes.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Creature, evalCreatureAction, blendCreaturePose } from './creature.js';
 import { applyLighting, Weather } from './atmosphere.js';
 import { buildProp } from './environments/props.js';
@@ -63,6 +65,8 @@ export class StoryPlayer {
     this.camFill = new THREE.DirectionalLight('#fff1e0', 0);
     this.scene.add(this.hemi, this.sun, this.sun.target, this.fill, this.camFill, this.camFill.target);
 
+    this.theme = getTheme(timeline.theme);
+    setToonTheme(this.theme);
     // bloom makes lamps, windows, eyes and magic glow (cinematic look)
     this.useBloom = bloom ?? timeline.bloom ?? true;
     if (this.useBloom) {
@@ -73,6 +77,12 @@ export class StoryPlayer {
       this.bloomPass = new UnrealBloomPass(new THREE.Vector2(this.width, this.height), 0.45, 0.5, 0.82);
       this.composer.addPass(this.bloomPass);
       this.composer.addPass(new OutputPass());
+      this.gradePass = new ShaderPass(GradeShader);
+      const gr = this.theme.grade;
+      const u = this.gradePass.uniforms;
+      u.sat.value = gr.sat; u.contrast.value = gr.contrast; u.lift.value = gr.lift; u.vignette.value = gr.vignette;
+      u.aspect.value = this.width / this.height; u.tint.value.set(...gr.tint);
+      this.composer.addPass(this.gradePass);
     }
 
     this.characters = {};
@@ -133,7 +143,7 @@ export class StoryPlayer {
     this.sun.color.set(L.sun); this.sun.intensity = L.sunI;
     this.sun.position.set(...L.dir);
     this.sun.target.position.set(0, 0, -2);
-    this.fill.intensity = env.interior ? 12 : 0;
+    this.fill.intensity = env.interior ? (env.fillI ?? 12) : 0;
     this.scene.fog = new THREE.Fog(env.fog[0], env.fog[1], env.fog[2]);
     this.activeEnv = env;
     return env;
@@ -273,8 +283,9 @@ export class StoryPlayer {
     const s = this.sceneAt(t);
     const env = this.activateEnvironment(s);
     animateEnvironment(env.group, t);
-    const lk = env.key + '|' + (s.lighting || 'day');
-    if (lk !== this.lightKey) { applyLighting(this, env, s.lighting || 'day'); this.lightKey = lk; }
+    const light = this.theme.relight?.[s.lighting || 'day'] || s.lighting || 'day';
+    const lk = env.key + '|' + light;
+    if (lk !== this.lightKey) { applyLighting(this, env, light); this.lightKey = lk; }
     this.lightning(s, t);
     this.updateProps(s, t);
 
@@ -302,7 +313,8 @@ export class StoryPlayer {
     for (const ev of s.fx || []) if (ev.shake && t >= ev.t && t < ev.t + 0.45) shake += ev.shake * (1 - (t - ev.t) / 0.45);
     if (this.width > this.height && shot.scale !== false && !['wide', 'establish', 'reveal'].includes(shot.type)) st.dist *= this.timeline.landscapeFraming ?? 0.82;
     placeCamera(this.camera, st, target, shake, t);
-    const cf = s.fill ?? (this.timeline.camFill ? ({ night: 1.6, storm: 1.1, dusk: 1.2, sunset: 0.7 }[s.lighting] ?? 0.35) : 0);
+    const lightNow = this.theme.relight?.[s.lighting || 'day'] || s.lighting;
+    const cf = s.fill ?? (this.timeline.camFill ? ({ night: 1.6, storm: 1.1, dusk: 1.2, sunset: 0.7, moonlit: 1.5, golden: 0.8, soft: 0.3 }[lightNow] ?? 0.35) : 0);
     this.camFill.intensity = cf;
     if (cf) {
       this.camFill.position.copy(this.camera.position).add(new THREE.Vector3(1.5, 2.5, 0));
@@ -332,7 +344,7 @@ export class StoryPlayer {
     // draw
     this.renderer.clear();
     if (this.composer) {
-      this.bloomPass.strength = s.lighting === 'night' || s.lighting === 'storm' || s.lighting === 'dusk' ? 0.75 : 0.35;
+      this.bloomPass.strength = (['night', 'storm', 'dusk', 'moonlit', 'golden'].includes(this.theme.relight?.[s.lighting || 'day'] || s.lighting) ? 0.75 : 0.35) * (this.theme.bloom ?? 1);
       this.composer.render();
     } else this.renderer.render(this.scene, this.camera);
     const tr = this.transitionAt(t);

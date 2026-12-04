@@ -155,5 +155,5 @@ export function throneHall(seed) {
     br.position.set(sx * 3.2, 0, -2.8);
     g.add(br);
   }
-  return { group: g, light: { sun: '#fff3e0', sunI: 1.8, hemiSky: '#fff6ea', hemiGround: '#b8a890', hemiI: 1.6, dir: [6, 12, 10] }, fog: ['#e8e2d8', 40, 120], interior: true };
+  return { group: g, light: { sun: '#fff3e0', sunI: 1.8, hemiSky: '#fff6ea', hemiGround: '#b8a890', hemiI: 1.15, dir: [6, 12, 10] }, fog: ['#e8e2d8', 40, 120], interior: true, fillI: 5 };
 }

@@ -7,6 +7,9 @@ export const LIGHTING = {
   sunset: { sky: ['#3d4c99', '#ff9a5a', '#ffc59a'], sun: '#ffaa66', sunI: 2.2, dir: [-12, 6, 4], hemi: ['#ffb38a', '#5a4a6a', 0.95], fog: ['#f2a27c', 35, 150], exposure: 1.05 },
   night: { sky: ['#050a1d', '#1a2850', '#1a2850'], sun: '#9db4ff', sunI: 0.9, dir: [6, 14, -6], hemi: ['#3a4a85', '#121225', 0.55], fog: ['#141c38', 25, 120], exposure: 1.15 },
   storm: { sky: ['#272c35', '#4e5764', '#59626e'], sun: '#c3cbdb', sunI: 0.9, dir: [5, 14, 6], hemi: ['#7c8696', '#2c3036', 0.85], fog: ['#535b67', 25, 190], exposure: 1.0 },
+  golden: { sky: ['#4a6aa8', '#ffb46a', '#ffd9a8'], sun: '#ffc27a', sunI: 2.0, dir: [-10, 5, 9], hemi: ['#ffd2a0', '#6a5060', 0.85], fog: ['#ffc896', 40, 160], exposure: 0.95 },
+  moonlit: { sky: ['#060c24', '#1c2f5e', '#24396a'], sun: '#a9c0ff', sunI: 1.1, dir: [8, 14, 6], hemi: ['#4a5c9a', '#141428', 0.7], fog: ['#16203f', 30, 130], exposure: 1.2 },
+  soft: { sky: ['#9cc8e8', '#f4e9dc', '#f8f1e8'], sun: '#fff4e4', sunI: 1.4, dir: [4, 14, 10], hemi: ['#fff6ec', '#c9b8a0', 1.3], fog: ['#f4ece2', 40, 170], exposure: 1.05 },
   dusk: { sky: ['#2a1f4f', '#c4527a', '#e88a6a'], sun: '#ff7a5c', sunI: 1.4, dir: [-10, 4, -2], hemi: ['#a36a9a', '#2a2040', 0.8], fog: ['#7a4a6a', 25, 140], exposure: 1.1 },
 };
 
@@ -37,7 +40,7 @@ export function applyLighting(player, env, preset) {
   }
   player.renderer.toneMappingExposure = player.baseExposure;
   // lit windows/lamps glow more at night
-  const glow = preset === 'night' || preset === 'storm' || preset === 'dusk';
+  const glow = preset === 'night' || preset === 'storm' || preset === 'dusk' || preset === 'moonlit';
   env.group.traverse((o) => {
     if (o.material && o.material.emissive && o.material.emissiveIntensity > 0 && !o.material.userData.baseEI) o.material.userData.baseEI = o.material.emissiveIntensity;
     if (o.material && o.material.userData.baseEI) o.material.emissiveIntensity = o.material.userData.baseEI * (glow ? 3 : 1);

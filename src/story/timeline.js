@@ -191,7 +191,7 @@ export function buildTimeline(storyboard, opts = {}) {
     music: { mood: storyboard.mood || 'adventure', gain: storyboard.musicVolume ?? 0.35, bpm: storyboard.bpm },
     volumes: { narration: storyboard.voiceVolume ?? 1, music: storyboard.musicVolume ?? 0.35, effects: storyboard.sfxVolume ?? 1 },
     captionStyle: storyboard.captionStyle || 'yellow',
-    camFill: !!storyboard.camFill, landscapeFraming: storyboard.landscapeFraming,
+    camFill: !!storyboard.camFill, theme: storyboard.theme, landscapeFraming: storyboard.landscapeFraming,
     narratorVoice: storyboard.narratorVoice || 'storyteller',
   };
 }

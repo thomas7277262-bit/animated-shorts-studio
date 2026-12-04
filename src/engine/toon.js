@@ -7,12 +7,19 @@ import { BlockCharacter } from './blocky.js';
 // cartoon eyes, flat 3-tone shading and an ink outline. It shares the rig
 // (and therefore every action in poses.js) with BlockCharacter.
 
-const INK = '#1d1712';
+let INK = '#1d1712';
+let STEPS = [90, 175, 255];
+let OUTLINE = 1;
 let gradient = null;
+/** Set by the player from the story's theme before characters are built. */
+export function setToonTheme(theme) {
+  INK = theme.ink || INK; STEPS = theme.steps || STEPS; OUTLINE = (theme.outline || 0.014) / 0.014;
+  gradient = null; cache.clear(); inkMat.color.set(INK);
+}
 function toonGradient() {
   if (!gradient) {
-    const data = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]);
-    gradient = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
+    const data = new Uint8Array(STEPS.flatMap((v) => [v, v, v, 255]));
+    gradient = new THREE.DataTexture(data, STEPS.length, 1, THREE.RGBAFormat);
     gradient.minFilter = THREE.NearestFilter;
     gradient.magFilter = THREE.NearestFilter;
     gradient.needsUpdate = true;
@@ -30,6 +37,7 @@ const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide })
 
 /** Inverted-hull outline: a slightly larger black copy rendered back-faces only. */
 function outline(m, t = 0.014) {
+  t *= OUTLINE;
   m.geometry.computeBoundingBox();
   const s = new THREE.Vector3();
   m.geometry.boundingBox.getSize(s);

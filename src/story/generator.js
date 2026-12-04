@@ -19,11 +19,12 @@ const DEFAULT_CAST = {
   school: ['teacher', 'max', 'lily'], house: ['bob', 'max', 'lily'], city: ['bob', 'lily', 'max'],
   forest: ['noah', 'mia', 'pete'], mountains: ['noah', 'rook', 'mia'], factory: ['zed', 'noah', 'mayor'],
   camp: ['tVictorKid', 'tWerner', 'tCynthia'], lab: ['tVictor', 'tReed', 'tVictorKid'], throneHall: ['tDoom', 'tSoldier', 'tSoldier2'],
+  home: ['cLeo', 'cZoe', 'cMaya'], hightechLab: ['cArin', 'cMaya', 'cSci'], vexCastle: ['cVex', 'cArin', 'cMaya'], space: ['cArin', 'cMaya', 'cLeo'],
 };
 
-const SECOND_SETTING = { castle: 'village', village: 'castle', battlefield: 'castle', school: 'house', house: 'city', city: 'house', forest: 'village', mountains: 'forest', factory: 'city', camp: 'throneHall', throneHall: 'camp', lab: 'camp' };
+const SECOND_SETTING = { castle: 'village', village: 'castle', battlefield: 'castle', school: 'house', house: 'city', city: 'house', forest: 'village', mountains: 'forest', factory: 'city', camp: 'throneHall', throneHall: 'camp', lab: 'camp', home: 'hightechLab', hightechLab: 'home', vexCastle: 'hightechLab', space: 'home' };
 
-const MOOD = { castle: 'medieval', village: 'medieval', battlefield: 'adventure', school: 'comedy', house: 'comedy', city: 'city', forest: 'adventure', mountains: 'adventure', factory: 'city', camp: 'medieval', throneHall: 'medieval', lab: 'city' };
+const MOOD = { castle: 'medieval', village: 'medieval', battlefield: 'adventure', school: 'comedy', house: 'comedy', city: 'city', forest: 'adventure', mountains: 'adventure', factory: 'city', camp: 'medieval', throneHall: 'medieval', lab: 'city', home: 'comedy', hightechLab: 'tense', vexCastle: 'suspense', space: 'epic' };
 
 const POOLS = {
   medieval: {

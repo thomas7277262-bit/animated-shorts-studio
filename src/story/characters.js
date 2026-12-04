@@ -1,3 +1,4 @@
+import { COSMIC_CAST } from './cosmic-cast.js';
 import { TOON_CAST } from './toon-cast.js';
 // The character library. Every character shares the house style:
 // a round white head, black stick limbs and an expressive cartoon face.
@@ -190,4 +191,4 @@ DOOM_CAST.doomArmy1 = { ...DOOM_CAST.guard1, id: 'doomArmy1', shirtAccent: '#2e6
 DOOM_CAST.doomArmy2 = { ...DOOM_CAST.doomArmy1, id: 'doomArmy2', height: 1.02 };
 CREATURE_LIBRARY.demon = { id: 'demon', name: 'The Demon', kind: 'creature', model: 'beast', scale: 2.2, color: '#4a0c10', belly: '#2a0608', spikes: '#ff5a1f', glow: '#ff3b1f', accent: '#ff3b1f', personality: 'makes deals' };
 
-Object.assign(CHARACTER_LIBRARY, BLOCKY_CHARACTERS, CREATURE_LIBRARY, DOOM_CAST, TOON_CAST);
+Object.assign(CHARACTER_LIBRARY, BLOCKY_CHARACTERS, CREATURE_LIBRARY, DOOM_CAST, TOON_CAST, COSMIC_CAST);

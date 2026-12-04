@@ -32,6 +32,8 @@ function angleLerp(a, b, t) {
  * deterministic: the same t always gives the same image, which lets the
  * cloud renderer capture frames one by one at any resolution.
  */
+function easeOutBackP(u) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); }
+
 export class StoryPlayer {
   constructor(canvas, timeline, { width, height, pixelRatio = 1, preserveDrawingBuffer = false, bloom } = {}) {
     this.timeline = timeline;
@@ -48,7 +50,7 @@ export class StoryPlayer {
     this.renderer.autoClear = false;
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(45, this.width / this.height, 0.1, 900);
+    this.camera = new THREE.PerspectiveCamera(45, this.width / this.height, 0.1, 2500);
 
     this.hemi = new THREE.HemisphereLight('#ffffff', '#666666', 1);
     this.sun = new THREE.DirectionalLight('#ffffff', 2.5);
@@ -311,6 +313,7 @@ export class StoryPlayer {
     if (big !== 1 && shot.scale !== false) { st.dist *= big * 0.75; st.height *= big * 0.6; st.lookY *= big * 0.6; }
     let shake = 0;
     for (const ev of s.fx || []) if (ev.shake && t >= ev.t && t < ev.t + 0.45) shake += ev.shake * (1 - (t - ev.t) / 0.45);
+    if (shot.shake) shake += shot.shake * 0.5;
     if (this.width > this.height && shot.scale !== false && !['wide', 'establish', 'reveal'].includes(shot.type)) st.dist *= this.timeline.landscapeFraming ?? 0.82;
     placeCamera(this.camera, st, target, shake, t);
     const lightNow = this.theme.relight?.[s.lighting || 'day'] || s.lighting;
@@ -369,6 +372,7 @@ export class StoryPlayer {
     this.activeProps = entry;
     animateEnvironment(entry.group, t);
     for (const { spec, obj } of entry.items) {
+      if (spec.anims || spec.hidden || spec.y || spec.startScale !== undefined) this.animateProp(spec, obj, t);
       if (spec.collapseT === undefined) continue;
       const u = clamp((t - spec.collapseT) / 1.1, 0, 1);
       const e = u * u;
@@ -376,6 +380,24 @@ export class StoryPlayer {
       obj.userData.pivot.position.y = -e * 0.6;
       obj.userData.pivot.scale.y = 1 - e * 0.25;
     }
+  }
+
+  /** Timed prop animation from the storyboard's propAnims (absolute times). */
+  animateProp(spec, obj, t) {
+    let sc = spec.startScale ?? 1, vis = !spec.hidden;
+    const pos = [spec.at[0], spec.y || 0, spec.at[1]];
+    for (const a of spec.anims || []) {
+      if (t < a.t) continue;
+      const u = clamp((t - a.t) / Math.max(0.01, a.dur), 0, 1);
+      const e = u < 1 ? 1 - Math.pow(1 - u, 3) : 1;
+      if (a.grow !== undefined) { const from = sc; sc = from + (a.grow - from) * (a.bounce ? easeOutBackP(u) : e); }
+      if (a.move) { const from = pos.slice(); for (let i = 0; i < 3; i++) pos[i] = from[i] + (a.move[i] - from[i]) * (a.linear ? u : e); }
+      if (a.show) vis = true;
+      if (a.hide) vis = false;
+    }
+    obj.visible = vis && sc > 0.001;
+    obj.scale.setScalar(Math.max(0.001, sc) * (spec.scale || 1));
+    obj.position.set(pos[0], pos[1], pos[2]);
   }
 
   lightning(s, t) {

@@ -300,7 +300,7 @@ function drawMask(g, spec, s) {
   g.strokeStyle = 'rgba(30,34,40,0.7)'; g.lineWidth = 0.03 * S;
   g.beginPath(); g.moveTo(...P(-0.5, 0.3)); g.quadraticCurveTo(...P(0, angry ? 0.18 : 0.26), ...P(0.5, 0.3)); g.stroke();
   if (spec.style === 'toon') {
-    drawToonMaskEyes(g, s, ink);
+    drawToonMaskEyes(g, s, ink, spec.eyeGlow);
   } else {
   // eye slits (glow added in 3D)
   g.fillStyle = ink;
@@ -427,7 +427,7 @@ export function drawToonFace(g, spec, s) {
   }
 }
 
-function drawToonMaskEyes(g, s, ink) {
+function drawToonMaskEyes(g, s, ink, glow) {
   const expr = s.expr || 'neutral';
   const angry = expr === 'angry' || expr === 'determined';
   for (const sx of [-1, 1]) {
@@ -441,6 +441,11 @@ function drawToonMaskEyes(g, s, ink) {
     const lid = Math.min(1, (angry ? 0.35 : 0.15) + (s.blink || 0));
     g.save();
     g.beginPath(); g.ellipse(cx, cy, 0.12 * S, 0.055 * S * (1 - lid * 0.8), 0, 0, Math.PI * 2);
+    if (glow) { // glowing eyes, no pupils
+      g.shadowColor = glow; g.shadowBlur = 0.06 * S; g.fillStyle = glow; g.fill();
+      g.shadowBlur = 0; g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.ellipse(cx, cy, 0.05 * S, 0.02 * S, 0, 0, Math.PI * 2); g.fill();
+      g.restore(); continue;
+    }
     g.fillStyle = '#ffffff'; g.fill(); g.clip();
     g.fillStyle = ink; g.beginPath(); g.arc(cx - sx * 0.01 * S, cy, 0.03 * S, 0, Math.PI * 2); g.fill();
     g.restore();

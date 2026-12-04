@@ -34,9 +34,9 @@ on:
         type: boolean
         default: false
       demo_name:
-        description: "Which demo (giant = 15 s short, doomshort = 30 s Doom short, doom = 16:9 explainer)"
+        description: "Which demo (giant = 15 s short, doomshort = 30 s Doom short, doom = 16:9 explainer, cosmic1 = Cosmic Portal chapter 1)"
         type: choice
-        options: ["giant", "stickman", "doom", "doomshort"]
+        options: ["giant", "stickman", "doom", "doomshort", "cosmic1"]
         default: "giant"
       render_id:
         description: "ID (set by the dashboard)"

@@ -15,6 +15,7 @@ import { DEMO_STORYBOARD } from '../src/story/demo.js';
 import { DEMO_GIANT } from '../src/story/demo-giant.js';
 import { DOOM_HISTORY } from '../src/story/doom-history.js';
 import { DOOM_SHORT } from '../src/story/doom-short.js';
+import { COSMIC_CH1 } from '../src/story/cosmic-ch1.js';
 import { generateStory } from '../src/story/generator.js';
 import { buildTimeline, collectLines } from '../src/story/timeline.js';
 import { generateMusic, sfx as makeSfx, mix, encodeWav, ambience, SR } from '../src/audio/synth.js';
@@ -69,7 +70,7 @@ async function main() {
   let sb;
   if (opt.storyboard) sb = JSON.parse(fs.readFileSync(opt.storyboard, 'utf8'));
   else if (opt['storyboard-b64']) sb = JSON.parse(Buffer.from(opt['storyboard-b64'], 'base64').toString('utf8'));
-  else if (opt.demo) sb = structuredClone({ stickman: DEMO_STORYBOARD, doom: DOOM_HISTORY, doomshort: DOOM_SHORT }[opt['demo-name']] || DEMO_GIANT);
+  else if (opt.demo) sb = structuredClone({ stickman: DEMO_STORYBOARD, doom: DOOM_HISTORY, doomshort: DOOM_SHORT, cosmic1: COSMIC_CH1 }[opt['demo-name']] || DEMO_GIANT);
   else sb = generateStory({ idea: opt.idea || '', characters: opt.characters ? opt.characters.split(',') : undefined, duration: Number(opt.duration || 30), seed: Number(opt.seed || Date.now() % 100000) });
   if (opt.duration) sb.targetDuration = Number(opt.duration);
   if (opt.voice) sb.narratorVoice = opt.voice;

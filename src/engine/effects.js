@@ -16,9 +16,15 @@ const FX_TYPES = {
   fireflies:{ count: 60, life: 5.0, speed: [0.1, 0.5], up: [0.05, 0.4], gravity: 0.02, size: [0.03, 0.07], colors: ['#fff3a0', '#ffd84a', '#fffbe0'], shape: 'octa', spread: 4, emissive: true },
   embers:   { count: 50, life: 2.5, speed: [0.3, 1.2], up: [0.8, 2.0], gravity: 0.3, size: [0.03, 0.07], colors: ['#ffb347', '#ff6b00', '#ffe082'], shape: 'octa', spread: 2, emissive: true },
   fire:     { count: 30, life: 0.8, speed: [0.8, 1.6], up: [0.1, 0.5], gravity: 1.5, size: [0.1, 0.22], colors: ['#ff6b00', '#ffb300', '#ff3d00', '#ffe082'], shape: 'ico', spread: 0.4, emissive: true, fadeGrow: 0.4, directional: true },
+  greenEnergy: { count: 46, life: 1.5, speed: [0.8, 2.6], up: [0.4, 2.0], gravity: 0.3, size: [0.05, 0.13], colors: ['#6dff8f', '#2fe060', '#b8ffcb', '#1fbf4a'], shape: 'octa', spread: 1, emissive: true },
+  goldEnergy:  { count: 46, life: 1.5, speed: [0.5, 1.8], up: [0.4, 1.8], gravity: 0.4, size: [0.04, 0.11], colors: ['#ffd23f', '#ffb21f', '#fff3b0', '#ffe680'], shape: 'octa', spread: 0.8, emissive: true },
+  blueEnergy:  { count: 46, life: 1.4, speed: [0.8, 2.4], up: [0.4, 2.0], gravity: 0.2, size: [0.05, 0.12], colors: ['#5ab0ff', '#2f7dff', '#c8e6ff', '#7fe0ff'], shape: 'octa', spread: 1, emissive: true },
+  electric:    { count: 34, life: 0.45, speed: [3, 7], up: [-1, 2.5], gravity: 0, size: [0.03, 0.06], colors: ['#bfe9ff', '#5ab0ff', '#ffffff'], shape: 'octa', spread: 1.2, emissive: true, spin: true },
+  papers:      { count: 26, life: 1.8, speed: [0.6, 1.4], up: [0.3, 1.2], gravity: 0.1, size: [0.12, 0.2], colors: ['#ffffff', '#f2f2e8', '#e8eef8'], shape: 'box', spread: 1, spin: true, directional: true },
+  burst:       { count: 70, life: 1.0, speed: [3, 7], up: [0.5, 3], gravity: -1, size: [0.06, 0.16], colors: ['#ffffff', '#bfe9ff', '#5ab0ff', '#ffe680'], shape: 'octa', spread: 1.3, emissive: true },
 };
 
-const MAX = 900;
+const MAX = 1400;
 
 export class ParticleSystem {
   constructor(scene) {
@@ -59,16 +65,18 @@ export class ParticleSystem {
         const delay = rng.float(0, cfg.life * 0.15);
         const lt = dt - delay;
         if (lt < 0) continue;
-        const x = ev.pos[0] + vx * lt;
-        const y = ev.pos[1] + vy * lt + 0.5 * cfg.gravity * lt * lt;
-        const z = ev.pos[2] + vz * lt;
+        const SC = ev.scale || 1;
+        const x = ev.pos[0] + vx * lt * SC;
+        const y = ev.pos[1] + (vy * lt + 0.5 * cfg.gravity * lt * lt) * SC;
+        const z = ev.pos[2] + vz * lt * SC;
         let s = size * (cfg.fadeGrow ? 1 + k * cfg.fadeGrow : 1) * (cfg.life > 3 ? Math.min(1, (1 - k) * 4, k * 8) : 1 - Math.pow(k, 3));
         if (y < 0.02 && cfg.gravity < 0) s *= 0.5;
+        s *= SC;
         const idx = counts[cfg.shape]++;
         if (idx >= MAX) continue;
         this._e.set(cfg.spin ? lt * 8 + i : a, cfg.spin ? lt * 5 : a, cfg.spin ? lt * 6 : 0);
         this._q.setFromEuler(this._e);
-        this._m.compose(new THREE.Vector3(x, Math.max(0.02, y), z), this._q, new THREE.Vector3(s, s, s));
+        this._m.compose(new THREE.Vector3(x, ev.free ? y : Math.max(0.02, y), z), this._q, new THREE.Vector3(s, s, s));
         mesh.setMatrixAt(idx, this._m);
         this._c.set(color);
         mesh.instanceColor.setXYZ(idx, this._c.r, this._c.g, this._c.b);

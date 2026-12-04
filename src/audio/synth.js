@@ -189,6 +189,53 @@ function makeSfx(name, sr = SR, seed = 1) {
       for (const st of [0, 0.28]) { const s0 = Math.floor(st * sr); for (let i = 0; i < 0.2 * sr; i++) { const t = i / sr; out[s0 + i] += Math.sin(2 * Math.PI * (60 - t * 80) * t) * Math.exp(-t * 18) * (st ? 0.7 : 1); } }
       break;
     }
+    case 'zap': { // electric crackle
+      out = buf(0.6); let ph = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / sr; ph += (2 * Math.PI * (90 + rng.float(0, 400))) / sr;
+        const burst = (Math.floor(t * 38) % 3 !== 1) ? 1 : 0.2;
+        out[i] = (Math.sign(Math.sin(ph)) * 0.35 + noise() * 0.5) * burst * Math.exp(-t * 4);
+      }
+      break;
+    }
+    case 'alarm': { // two-tone warning beeps
+      out = buf(1.6);
+      for (let i = 0; i < out.length; i++) { const t = i / sr; const on = (t % 0.4) < 0.3; const f = (t % 0.8) < 0.4 ? 880 : 660; out[i] = on ? Math.sign(Math.sin(2 * Math.PI * f * t)) * 0.22 : 0; }
+      break;
+    }
+    case 'beep': { // device notification
+      out = buf(0.45);
+      for (const [st, f] of [[0, 1320], [0.16, 1760]]) { const s0 = Math.floor(st * sr); for (let i = 0; i < 0.12 * sr; i++) { const t = i / sr; out[s0 + i] += Math.sin(2 * Math.PI * f * t) * 0.35 * Math.min(1, (0.12 - t) * 60, t * 400); } }
+      break;
+    }
+    case 'portal': { // rising swirling whoosh with a hum
+      out = buf(2.4); let lp = 0, ph = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / sr, u = t / 2.4; lp += (noise() - lp) * (0.02 + u * 0.12);
+        ph += (2 * Math.PI * (70 + 160 * u + Math.sin(t * 14) * 10)) / sr;
+        out[i] = (lp * 3 * (0.5 + 0.5 * Math.sin(t * 9)) + Math.sin(ph) * 0.4 + Math.sin(ph * 2.01) * 0.15) * Math.sin(u * Math.PI) ** 0.6;
+      }
+      break;
+    }
+    case 'hum': { // energy power-up hum
+      out = buf(2.0); let ph = 0;
+      for (let i = 0; i < out.length; i++) { const t = i / sr, u = t / 2; ph += (2 * Math.PI * (55 + 110 * u)) / sr; out[i] = (Math.sin(ph) + Math.sin(ph * 2) * 0.5 + Math.sin(ph * 3.01) * 0.25) * 0.3 * Math.min(1, t * 4) * Math.min(1, (2 - t) * 3); }
+      break;
+    }
+    case 'boom': { // big explosion: sub drop + noise burst + rumble tail
+      out = buf(3.0); let ph = 0, lp = 0, lp2 = 0;
+      for (let i = 0; i < out.length; i++) {
+        const t = i / sr; ph += (2 * Math.PI * (30 + 90 * Math.exp(-t * 6))) / sr;
+        lp += (noise() - lp) * (0.3 * Math.exp(-t * 2) + 0.01); lp2 += (lp - lp2) * 0.2;
+        out[i] = Math.sin(ph) * Math.exp(-t * 1.5) * 0.9 + lp2 * 4 * Math.exp(-t * 1.1) + (t < 0.05 ? noise() * 0.8 : 0);
+      }
+      break;
+    }
+    case 'blast': { // energy blast
+      out = buf(0.8); let ph = 0, lp = 0;
+      for (let i = 0; i < out.length; i++) { const t = i / sr; ph += (2 * Math.PI * (900 * Math.exp(-t * 7) + 80)) / sr; lp += (noise() - lp) * 0.2; out[i] = (Math.sin(ph) * 0.5 + lp * 1.2) * Math.exp(-t * 4.5); }
+      break;
+    }
     default: out = buf(0.05);
   }
   return out;
@@ -227,6 +274,15 @@ export function ambience(name, duration, sr = SR, seed = 3) {
       for (let k = 0; k < 3; k++) for (let i = 0; i < 0.03 * sr; i++) { const j = s0 + k * Math.floor(0.05 * sr) + i; if (j < n) out[j] += Math.sin(2 * Math.PI * 4800 * i / sr) * 0.05 * Math.sin((i / (0.03 * sr)) * Math.PI); }
     }
   }
+  if (name === 'lab' || name === 'space') { // low machine / cosmic drone
+    let ph = 0, ph2 = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr; ph += 2 * Math.PI * (name === 'lab' ? 60 : 44) / sr; ph2 += 2 * Math.PI * (name === 'lab' ? 120.4 : 66.3) / sr;
+      lp += (rng.float(-1, 1) - lp) * 0.01;
+      out[i] = (Math.sin(ph) * 0.12 + Math.sin(ph2) * 0.06) * (0.8 + 0.2 * Math.sin(t * 0.5)) + lp * (name === 'lab' ? 0.4 : 0.8);
+    }
+    if (name === 'lab') for (let t = 0.5; t < duration; t += rng.float(1.2, 3)) { const s0 = Math.floor(t * sr), f = rng.pick([1200, 1500, 1800]); for (let i = 0; i < 0.07 * sr && s0 + i < n; i++) out[s0 + i] += Math.sin(2 * Math.PI * f * i / sr) * 0.03; }
+  }
   if (name === 'city') for (let t = 0; t < duration; t += rng.float(1.5, 4)) { const s0 = Math.floor(t * sr), f = rng.float(300, 500); for (let i = 0; i < 0.3 * sr && s0 + i < n; i++) out[s0 + i] += Math.sin(2 * Math.PI * f * i / sr) * 0.04 * Math.sin((i / (0.3 * sr)) * Math.PI); }
   const fade = Math.floor(0.3 * sr);
   for (let i = 0; i < fade && i < n; i++) { out[i] *= i / fade; out[n - 1 - i] *= i / fade; }
@@ -239,8 +295,8 @@ export function sfx(name, sr = SR) {
   if (!sfxCache.has(k)) sfxCache.set(k, makeSfx(name, sr, name.length * 7919));
   return sfxCache.get(k);
 }
-export const SFX_NAMES = ['step', 'boing', 'thud', 'whoosh', 'swoosh', 'bonk', 'sparkle', 'magic', 'party', 'poof', 'pop', 'ding', 'boop', 'grr', 'fire', 'slap', 'stomp', 'roar', 'crash', 'thunder', 'rumble', 'sting', 'gasp', 'heartbeat'];
-export const AMBIENCES = ['birds', 'wind', 'rain', 'storm', 'night', 'city'];
+export const SFX_NAMES = ['step', 'boing', 'thud', 'whoosh', 'swoosh', 'bonk', 'sparkle', 'magic', 'party', 'poof', 'pop', 'ding', 'boop', 'grr', 'fire', 'slap', 'stomp', 'roar', 'crash', 'thunder', 'rumble', 'sting', 'gasp', 'heartbeat', 'zap', 'alarm', 'beep', 'portal', 'hum', 'boom', 'blast'];
+export const AMBIENCES = ['birds', 'wind', 'rain', 'storm', 'night', 'city', 'lab', 'space'];
 
 // ---------------- music ----------------
 export const MOODS = {
@@ -250,6 +306,7 @@ export const MOODS = {
   city:      { bpm: 112, root: 48, scale: [0, 2, 4, 5, 7, 9, 11], prog: [5, 3, 0, 4], lead: 'pluck', drums: true },
   tense:     { bpm: 96, root: 45, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 6, 4], lead: 'pizz', drums: true },
   suspense:  { bpm: 88, root: 40, scale: [0, 1, 3, 5, 7, 8, 10], prog: [0, 0, 5, 6], lead: 'pizz', drums: true },
+  epic:      { bpm: 100, root: 43, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 3, 6], lead: 'pluck', drums: true },
   calm:      { bpm: 84, root: 52, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 4, 5, 3], lead: 'lute', drums: false },
 };
 

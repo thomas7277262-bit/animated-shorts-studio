@@ -150,6 +150,13 @@ export function buildTimeline(storyboard, opts = {}) {
         callouts.push({ ...c, t0, t1 });
         if (c.sfx !== false) sfx.push({ t: t0, name: c.sfx || 'pop', gain: 0.55 });
       }
+      // timed prop animation: grow/shrink (scale), move (to [x,y,z]), show/hide
+      for (const a of b.propAnims || []) {
+        const prop = scene.props.find((p) => p.id === a.prop);
+        if (!prop) continue;
+        (prop.anims ||= []).push({ ...a, t: at(a.when), dur: a.dur ?? 0.6 });
+        if (a.sfx) sfx.push({ t: at(a.when), name: a.sfx, gain: a.gain ?? 0.8 });
+      }
       for (const d of b.destroy || []) {
         const prop = scene.props.find((p) => p.id === d.prop);
         if (!prop) continue;

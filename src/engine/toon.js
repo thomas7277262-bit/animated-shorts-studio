@@ -81,6 +81,19 @@ function shirtTex(spec) {
     case 'dress': g.fillStyle = acc; g.fillRect(0, 0, 256, 40); break;
     case 'armor': g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(30, 20, 196, 90); g.fillStyle = acc; g.fillRect(0, 200, 256, 56); break;
     case 'logo4': g.fillStyle = '#f4f4f4'; g.beginPath(); g.arc(128, 90, 34, 0, Math.PI * 2); g.fill(); g.fillStyle = spec.shirt; g.font = 'bold 50px sans-serif'; g.textAlign = 'center'; g.fillText('4', 128, 108); break;
+    case 'emblem': // hero suit: side panels, belt line, white circular chest emblem
+    case 'suit': {
+      g.fillStyle = acc; g.fillRect(0, 0, 44, 256); g.fillRect(212, 0, 44, 256); g.fillRect(0, 222, 256, 34);
+      if (spec.shirtDetail === 'suit') { g.beginPath(); g.moveTo(60, 0); g.lineTo(128, 120); g.lineTo(196, 0); g.lineWidth = 16; g.strokeStyle = acc; g.stroke(); }
+      if (spec.shirtDetail === 'emblem') {
+        g.fillStyle = '#f6f8ff'; g.beginPath(); g.arc(128, 92, 44, 0, Math.PI * 2); g.fill();
+        g.fillStyle = spec.emblemColor || acc; g.beginPath(); g.arc(128, 92, 30, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f6f8ff'; g.beginPath();
+        for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 9 : 22; g.lineTo(128 + Math.cos(a) * r, 92 + Math.sin(a) * r); }
+        g.fill();
+      }
+      break;
+    }
     default: break;
   }
   const t = new THREE.CanvasTexture(c);
@@ -256,10 +269,14 @@ export class ToonCharacter {
         acc.add(at(ball(hs * 0.2, hair), 0, top + hs * 0.02, -hs * 0.42));
         acc.add(at(rbox(hs * 1.02, hs * 0.5, hs * 0.18, hair, hs * 0.08), 0, top - hs * 0.3, -hs * 0.4));
         break;
-      case 'long':
-        acc.add(at(rbox(hs * 1.05, hs * 0.28, hs * 0.98, hair, hs * 0.12), 0, top - hs * 0.04, -hs * 0.02));
-        acc.add(at(rbox(hs * 1.06, hs * 1.15, hs * 0.24, hair, hs * 0.1), 0, top - hs * 0.62, -hs * 0.38));
-        for (const sx of [-1, 1]) acc.add(at(rbox(hs * 0.16, hs * 0.9, hs * 0.7, hair, hs * 0.06), sx * hs * 0.52, top - hs * 0.5, -hs * 0.06));
+      case 'long': // rounded cap of hair flowing down behind the shoulders
+        acc.add(at(ball(hs * 0.57, hair, 1.0, 0.5, 0.97), 0, top - hs * 0.07, -hs * 0.03));
+        acc.add(at(ball(hs * 0.3, hair, 1.5, 0.5, 0.8), -hs * 0.14, top - hs * 0.02, hs * 0.2));
+        acc.add(at(ball(hs * 0.56, hair, 1.0, 1.25, 0.5), 0, top - hs * 0.62, -hs * 0.28));
+        for (const sx of [-1, 1]) {
+          acc.add(at(ball(hs * 0.2, hair, 0.85, 1.9, 1.15), sx * hs * 0.47, top - hs * 0.5, -hs * 0.06));
+          acc.add(at(ball(hs * 0.18, hair, 1.0, 1.0, 1.0), sx * hs * 0.44, top - hs * (spec.hairLength === 'short' ? 0.82 : 0.98), -hs * 0.02));
+        }
         break;
       case 'scarf': { // head-scarf over long dark hair
         const sc = toonMat(spec.scarf || '#d9a63a');

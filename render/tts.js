@@ -24,24 +24,41 @@ function espeak(text, voice, speedFactor, outFile) {
 // ---- Piper neural voices (free, offline after the first download) ----------
 const PIPER_DIR = process.env.PIPER_VOICES || path.join(os.homedir(), '.cache', 'piper-voices');
 const PIPER_URL = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/';
-const PIPER_PATHS = { 'en_US-ryan-high': 'en/en_US/ryan/high/', 'en_GB-alan-medium': 'en/en_GB/alan/medium/', 'en_US-lessac-high': 'en/en_US/lessac/high/' };
+// en_US-ryan-high -> en/en_US/ryan/high/
+const piperPath = (name) => { const [loc, who, q] = name.split('-'); return `${loc.split('_')[0]}/${loc}/${who}/${q}/`; };
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 function piperModel(name) {
   fs.mkdirSync(PIPER_DIR, { recursive: true });
   const f = path.join(PIPER_DIR, name + '.onnx');
   for (const ext of ['.onnx', '.onnx.json']) {
     const target = path.join(PIPER_DIR, name + ext);
-    if (!fs.existsSync(target)) run('curl', ['-sSLf', '-o', target, PIPER_URL + PIPER_PATHS[name] + name + ext]);
+    if (!fs.existsSync(target)) run('curl', ['-sSLf', '-o', target, PIPER_URL + piperPath(name) + name + ext]);
   }
   return f;
 }
+const VOICE_FILTERS = {
+  radio: 'highpass=f=500,lowpass=f=3200,acompressor=threshold=0.1:ratio=6,volume=1.6',
+  echo: 'aecho=0.8:0.7:90|180:0.35|0.2',
+  deep: 'aecho=0.8:0.6:60:0.25,bass=g=4',
+};
 /** Synthesize several texts with one Piper process; returns Float32 PCM per text. */
 function piperBatch(texts, voice, speedFactor, workDir, tag) {
   const items = texts.map((text, i) => ({ text, out: path.join(workDir, `${tag}_p${i}.wav`) }));
   const job = path.join(workDir, `${tag}_piper.json`);
   fs.writeFileSync(job, JSON.stringify({ model: piperModel(voice.piper), length_scale: (voice.lengthScale || 1) / speedFactor, items }));
   run('python3', ['-I', path.join(HERE, 'piper_batch.py'), job]);
-  return items.map((it) => { const p = decodeAudio(it.out, SR); fs.rmSync(it.out, { force: true }); return p; });
+  return items.map((it, i) => {
+    // pitch shift (semitones, duration kept) and/or a voice filter (radio, echo) on the full line
+    const af = [];
+    if (i === 0 && voice.semitones) af.push(`rubberband=pitch=${Math.pow(2, voice.semitones / 12).toFixed(4)}`);
+    if (i === 0 && voice.filter) af.push(VOICE_FILTERS[voice.filter] || voice.filter);
+    if (af.length) {
+      const fx = it.out.replace(/\.wav$/, '_fx.wav');
+      run('ffmpeg', ['-y', '-v', 'error', '-i', it.out, '-af', af.join(','), fx]);
+      fs.renameSync(fx, it.out);
+    }
+    const p = decodeAudio(it.out, SR); fs.rmSync(it.out, { force: true }); return p;
+  });
 }
 
 /** Find the first/last sample above a threshold (trim silence). */

@@ -34,9 +34,9 @@ on:
         type: boolean
         default: false
       demo_name:
-        description: "Which demo (giant = 15 s short, doom = 2.5 min 16:9 explainer)"
+        description: "Which demo (giant = 15 s short, doomshort = 30 s Doom short, doom = 16:9 explainer)"
         type: choice
-        options: ["giant", "stickman", "doom"]
+        options: ["giant", "stickman", "doom", "doomshort"]
         default: "giant"
       render_id:
         description: "ID (set by the dashboard)"
@@ -65,6 +65,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg espeak-ng
+          pip install -q piper-tts   # natural neural narrator voices (Ryan / Alan)
 
       - name: Install packages and headless Chromium
         run: |

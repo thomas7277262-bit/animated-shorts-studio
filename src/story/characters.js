@@ -69,6 +69,8 @@ export const NARRATOR_VOICES = {
   storytellerF: { espeak: 'en-us+f4', pitch: 55, speed: 160, label: 'Storyteller (female)' },
   british: { espeak: 'en-gb-x-rp+m3', pitch: 40, speed: 155, label: 'British narrator' },
   energetic: { espeak: 'en-us+m7', pitch: 60, speed: 180, label: 'Energetic' },
+  ryan: { piper: 'en_US-ryan-high', lengthScale: 1.0, espeak: 'en-us+m3', label: 'Ryan (natural, US)' },
+  alan: { piper: 'en_GB-alan-medium', lengthScale: 0.95, espeak: 'en-gb+m3', label: 'Alan (natural, UK)' },
 };
 
 export function getCharacter(id) {

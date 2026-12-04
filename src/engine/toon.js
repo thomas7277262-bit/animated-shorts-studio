@@ -275,7 +275,7 @@ export class ToonCharacter {
         const shell = new THREE.Mesh(new THREE.SphereGeometry(hs * 0.68, 28, 18, Math.PI / 2 + open, Math.PI * 2 - open * 2), hm);
         shell.scale.set(1.02, 1.0, 0.95); shell.position.set(0, hs * 0.05, -hs * 0.05); shell.castShadow = true;
         acc.add(shell);
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(hs * 0.6, hs * 0.05, 8, 28, Math.PI * 2), toonMat('#1f5a2a'));
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(hs * 0.6, hs * 0.05, 8, 28, Math.PI * 2), toonMat(spec.hoodRim || '#3a2a1e'));
         rim.position.set(0, hs * 0.04, hs * 0.38); rim.scale.set(0.82, 0.95, 1);
         acc.add(rim);
         acc.add(at(ball(hs * 0.8, toonMat(spec.hood || spec.accent), 1.05, 0.42, 0.85), 0, -hs * 0.6, -hs * 0.1));

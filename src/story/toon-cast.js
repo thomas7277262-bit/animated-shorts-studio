@@ -4,8 +4,8 @@ const T = { style: 'toon' };
 export const TOON_CAST = {
   tDoom: {
     ...T, id: 'tDoom', name: 'Doctor Doom', height: 1.12, mask: true, skin: '#a9b0b8',
-    hairStyle: 'hood', hood: '#2f8a3e', cape: '#2a7a37', clasps: '#e2a92b', shirt: '#33953f', shirtDetail: 'tunic', shirtAccent: '#2a7a37',
-    belt: '#7a5a2a', arms: '#b9c0c8', hands: '#c9cfd6', pants: '#b9c0c8', shoes: '#9aa2ab', build: 'wide', accent: '#3fbf5a',
+    hairStyle: 'hood', hood: '#2f8a3e', hoodRim: '#1f5a2a', cape: '#2a7a37', clasps: '#e2a92b', shirt: '#33953f', shirtDetail: 'tunic', shirtAccent: '#2a7a37',
+    belt: '#7a5a2a', arms: '#8f99a3', hands: '#9aa4ae', pants: '#8f99a3', shoes: '#737c86', build: 'wide', accent: '#3fbf5a',
     voice: { espeak: 'en-gb-x-rp+m1', pitch: 22, speed: 140 },
   },
   tVictorKid: {
@@ -51,3 +51,4 @@ export const TOON_CAST = {
 };
 TOON_CAST.tSoldier2 = { ...TOON_CAST.tSoldier, id: 'tSoldier2', height: 1.0 };
 TOON_CAST.tMonk2 = { ...TOON_CAST.tMonk, id: 'tMonk2', height: 0.92, shirt: '#e0802a', skirt: '#e0802a', sleeveColor: '#e0802a', pants: '#e0802a' };
+TOON_CAST.tVictorBurn = { ...TOON_CAST.tVictor, id: 'tVictorBurn', scar: 'heavy', hairStyle: 'hood', hood: '#6b5644', shirt: '#7a6450', shirtAccent: '#5a4a3a', sleeveColor: '#7a6450' };

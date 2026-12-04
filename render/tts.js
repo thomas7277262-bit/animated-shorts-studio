@@ -2,6 +2,8 @@
 // word-level timing for subtitles and an amplitude envelope for lip sync.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { run, decodeAudio } from './util.js';
 import { CHARACTER_LIBRARY, NARRATOR_VOICES } from '../src/story/characters.js';
 import { splitWords } from '../src/story/timeline.js';
@@ -17,6 +19,29 @@ function espeak(text, voice, speedFactor, outFile) {
   const speed = Math.round((voice.speed || 160) * speedFactor);
   run('espeak-ng', ['-v', voice.espeak, '-p', String(voice.pitch ?? 50), '-s', String(speed), '-a', '160', '-g', '2', '-w', outFile, text]);
   return decodeAudio(outFile, SR);
+}
+
+// ---- Piper neural voices (free, offline after the first download) ----------
+const PIPER_DIR = process.env.PIPER_VOICES || path.join(os.homedir(), '.cache', 'piper-voices');
+const PIPER_URL = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/';
+const PIPER_PATHS = { 'en_US-ryan-high': 'en/en_US/ryan/high/', 'en_GB-alan-medium': 'en/en_GB/alan/medium/', 'en_US-lessac-high': 'en/en_US/lessac/high/' };
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+function piperModel(name) {
+  fs.mkdirSync(PIPER_DIR, { recursive: true });
+  const f = path.join(PIPER_DIR, name + '.onnx');
+  for (const ext of ['.onnx', '.onnx.json']) {
+    const target = path.join(PIPER_DIR, name + ext);
+    if (!fs.existsSync(target)) run('curl', ['-sSLf', '-o', target, PIPER_URL + PIPER_PATHS[name] + name + ext]);
+  }
+  return f;
+}
+/** Synthesize several texts with one Piper process; returns Float32 PCM per text. */
+function piperBatch(texts, voice, speedFactor, workDir, tag) {
+  const items = texts.map((text, i) => ({ text, out: path.join(workDir, `${tag}_p${i}.wav`) }));
+  const job = path.join(workDir, `${tag}_piper.json`);
+  fs.writeFileSync(job, JSON.stringify({ model: piperModel(voice.piper), length_scale: (voice.lengthScale || 1) / speedFactor, items }));
+  run('python3', ['-I', path.join(HERE, 'piper_batch.py'), job]);
+  return items.map((it) => { const p = decodeAudio(it.out, SR); fs.rmSync(it.out, { force: true }); return p; });
 }
 
 /** Find the first/last sample above a threshold (trim silence). */
@@ -65,16 +90,27 @@ function silentGaps(pcm, minGap = 0.05, thresh = 0.015) {
 export function synthLine(line, { narratorVoice = 'storyteller', speedFactor = 1, workDir }) {
   const voice = voiceFor(line.speaker, narratorVoice);
   const file = path.join(workDir, `${line.id}.wav`);
-  const raw = espeak(line.text, voice, speedFactor, file);
+  const words = splitWords(line.text);
+  const clean = (w) => w.replace(/[^\w'’-]/g, '') || w;
+  let raw, wordPcm;
+  if (voice.piper) {
+    const all = piperBatch([line.text, ...words.map(clean)], voice, speedFactor, workDir, line.id);
+    raw = all[0]; wordPcm = all.slice(1);
+  } else {
+    raw = espeak(line.text, voice, speedFactor, file);
+  }
   const [a, b] = speechBounds(raw);
   const pcm = raw.slice(a, b);
   const duration = pcm.length / SR;
 
-  const words = splitWords(line.text);
   const lens = words.map((w, i) => {
-    const wf = path.join(workDir, `${line.id}_w${i}.wav`);
-    const p = espeak(w.replace(/[^\w'’-]/g, '') || w, voice, speedFactor, wf);
-    fs.rmSync(wf, { force: true });
+    let p;
+    if (wordPcm) p = wordPcm[i];
+    else {
+      const wf = path.join(workDir, `${line.id}_w${i}.wav`);
+      p = espeak(clean(w), voice, speedFactor, wf);
+      fs.rmSync(wf, { force: true });
+    }
     const [wa, wb] = speechBounds(p);
     // punctuation adds a pause after the word
     const pause = /[.!?]$/.test(w) ? 0.35 : /[,;:]$/.test(w) ? 0.18 : 0.04;
@@ -98,5 +134,5 @@ export function synthLine(line, { narratorVoice = 'storyteller', speedFactor = 1
   }
   bounds.push(duration);
   const wordTimes = words.map((w, i) => ({ w, start: +bounds[i].toFixed(3), end: +bounds[i + 1].toFixed(3) }));
-  return { pcm, duration, words: wordTimes, envelope: envelope(pcm, 30), envelopeFps: 30, voice: voice.espeak, gaps };
+  return { pcm, duration, words: wordTimes, envelope: envelope(pcm, 30), envelopeFps: 30, voice: voice.piper || voice.espeak, gaps };
 }

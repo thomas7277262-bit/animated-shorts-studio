@@ -3,7 +3,7 @@ import { Rng } from '../rng.js';
 import {
   mat, mesh, box, sky, ground, tree, rock, bush, cloud, mountains, house, fence, flag, lamp,
 } from './common.js';
-import { camp, throneHall } from './toon-sets.js';
+import { camp, throneHall, lab } from './toon-sets.js';
 
 // Every environment returns:
 //   group  – the THREE.Group with all scenery
@@ -384,7 +384,7 @@ function factory(seed) {
   return { group: g, light: { sun: '#fff0dc', sunI: 2.2, hemiSky: '#d6dde6', hemiGround: '#55595e', hemiI: 1.2, dir: [9, 14, 7] }, fog: ['#cfc9bf', 30, 150] };
 }
 
-export const ENVIRONMENTS = { camp, throneHall, castle, village, battlefield, school, house: houseInterior, city, forest, mountains: mountainPass, factory };
+export const ENVIRONMENTS = { camp, throneHall, lab, castle, village, battlefield, school, house: houseInterior, city, forest, mountains: mountainPass, factory };
 export const ENVIRONMENT_LABELS = {
   castle: 'Medieval castle', village: 'Medieval village', battlefield: 'Battlefield',
   school: 'School', house: 'House (living room)', city: 'Modern city',

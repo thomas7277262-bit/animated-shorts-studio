@@ -57,7 +57,10 @@ export class StoryPlayer {
     this.sun.shadow.normalBias = 0.02;
     this.fill = new THREE.PointLight('#ffd9a0', 0, 30);
     this.fill.position.set(0, 5, 3);
-    this.scene.add(this.hemi, this.sun, this.sun.target, this.fill);
+    // soft key light that rides with the camera, so faces stay readable in
+    // night / dusk / backlit shots (off unless the story asks for it)
+    this.camFill = new THREE.DirectionalLight('#fff1e0', 0);
+    this.scene.add(this.hemi, this.sun, this.sun.target, this.fill, this.camFill, this.camFill.target);
 
     // bloom makes lamps, windows, eyes and magic glow (cinematic look)
     this.useBloom = bloom ?? timeline.bloom ?? true;
@@ -296,7 +299,15 @@ export class StoryPlayer {
     if (big !== 1 && shot.scale !== false) { st.dist *= big * 0.75; st.height *= big * 0.6; st.lookY *= big * 0.6; }
     let shake = 0;
     for (const ev of s.fx || []) if (ev.shake && t >= ev.t && t < ev.t + 0.45) shake += ev.shake * (1 - (t - ev.t) / 0.45);
+    if (this.width > this.height && shot.scale !== false && !['wide', 'establish', 'reveal'].includes(shot.type)) st.dist *= this.timeline.landscapeFraming ?? 0.82;
     placeCamera(this.camera, st, target, shake, t);
+    const cf = s.fill ?? (this.timeline.camFill ? ({ night: 1.6, storm: 1.1, dusk: 1.2, sunset: 0.7 }[s.lighting] ?? 0.35) : 0);
+    this.camFill.intensity = cf;
+    if (cf) {
+      this.camFill.position.copy(this.camera.position).add(new THREE.Vector3(1.5, 2.5, 0));
+      this.camFill.target.position.copy(target);
+      this.camFill.target.updateMatrixWorld();
+    }
 
     // effects
     const fxEvents = (s.fx || []).map((ev, i) => ({ ...ev, pos: this.fxPosition(s, ev), seed: hashString(s.id + i) }));

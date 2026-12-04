@@ -55,6 +55,14 @@ function shirtTexture(color, detail, accent) {
     }
     case 'tie': g.fillRect(0, 0, 256, 26); g.beginPath(); g.moveTo(118, 26); g.lineTo(138, 26); g.lineTo(146, 190); g.lineTo(128, 215); g.lineTo(110, 190); g.fill(); break;
     case 'overalls': g.fillRect(40, 120, 176, 136); g.fillRect(50, 0, 26, 130); g.fillRect(180, 0, 26, 130); break;
+    case 'tunic': {
+      // high collar + hem band + a darker centre panel
+      g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(96, 0, 64, 256);
+      g.fillStyle = accent; g.fillRect(0, 0, 256, 22); g.fillRect(0, 226, 256, 30);
+      break;
+    }
+    case 'robe': g.fillStyle = accent; g.beginPath(); g.moveTo(40, 0); g.lineTo(150, 256); g.lineTo(190, 256); g.lineTo(80, 0); g.fill(); break;
+    case 'dress': g.fillStyle = accent; g.fillRect(0, 0, 256, 30); for (let i = 0; i < 6; i++) g.fillRect(20 + i * 40, 190, 18, 18); break;
     case 'armor': g.fillStyle = '#c9d1da'; g.fillRect(20, 0, 216, 256); g.fillStyle = accent; g.fillRect(110, 20, 36, 200); g.fillRect(50, 90, 156, 30); break;
     default: break;
   }
@@ -74,8 +82,11 @@ export class BlockCharacter {
     const skin = mat(spec.skin || '#f3c99a');
     const shirt = new THREE.MeshStandardMaterial({ map: shirtTexture(spec.shirt || spec.accent, spec.shirtDetail, spec.shirtAccent || '#ffffff'), roughness: 0.7 });
     const shirtPlain = mat(spec.shirt || spec.accent, { roughness: 0.7 });
-    const pants = mat(spec.pants || '#2e4a7d', { roughness: 0.75 });
+    const pants = spec.pantsMetal ? mat(spec.pants || '#8f99a3', { metalness: 0.55, roughness: 0.38 }) : mat(spec.pants || '#2e4a7d', { roughness: 0.75 });
     const shoes = mat(spec.shoes || '#2b2b2b', { roughness: 0.6 });
+    const metal = (c) => mat(c, { metalness: 0.55, roughness: 0.38 });
+    const sleeve = spec.arms ? metal(spec.arms) : null;
+    const hands = spec.hands ? metal(spec.hands) : skin;
 
     this.root = new THREE.Group();
     this.root.name = spec.id;
@@ -119,6 +130,37 @@ export class BlockCharacter {
     this.head.add(headMesh);
     this.headMesh = headMesh;
     this.buildHair(spec, hs);
+    if (spec.eyeGlow) {
+      // glowing eye slits sit just in front of the mask texture
+      const glow = new THREE.MeshBasicMaterial({ color: spec.eyeGlow, toneMapped: false });
+      for (const sx of [-1, 1]) {
+        const e = new THREE.Mesh(new THREE.BoxGeometry(hs * 0.26, hs * 0.05, 0.01), glow);
+        e.position.set(sx * hs * 0.245, hs * 0.115, hs / 2 + 0.006);
+        e.rotation.z = sx * -0.08;
+        this.head.add(e);
+      }
+    }
+    if (spec.cape) {
+      const capeM = mat(spec.cape, { roughness: 0.8, side: THREE.DoubleSide });
+      const ch = d.torso + d.upperLeg + d.lowerLeg * 0.8;
+      const cape = block(S * 2.25, ch, S * 0.12, capeM, 0.02);
+      cape.position.set(0, -ch / 2 + S * 0.05, -S * 0.6);
+      cape.rotation.x = 0.06;
+      this.chest.add(cape);
+    }
+    if (spec.clasps) {
+      const gold = mat(spec.clasps, { metalness: 0.7, roughness: 0.3 });
+      for (const sx of [-1, 1]) {
+        const c = new THREE.Mesh(new THREE.CylinderGeometry(S * 0.26, S * 0.26, S * 0.1, 16), gold);
+        c.rotation.x = Math.PI / 2;
+        c.position.set(sx * S * 0.62, -S * 0.3, S * 0.54);
+        c.castShadow = true;
+        this.chest.add(c);
+      }
+      const chain = block(S * 1.0, S * 0.07, S * 0.05, gold, 0.01);
+      chain.position.set(0, -S * 0.42, S * 0.55);
+      this.chest.add(chain);
+    }
 
     // arms
     this.arms = {};
@@ -127,17 +169,17 @@ export class BlockCharacter {
       const shoulder = new THREE.Group();
       shoulder.position.set(sx * S * 1.5, -S * 0.15, 0);
       this.chest.add(shoulder);
-      const upper = seg(S * 0.95, d.upperArm, S * 0.95, spec.sleeves === 'short' ? skin : shirtPlain);
+      const upper = seg(S * 0.95, d.upperArm, S * 0.95, sleeve || (spec.sleeves === 'short' ? skin : shirtPlain));
       upper.position.y = -d.upperArm / 2 + S * 0.12;
       shoulder.add(upper);
       const elbow = new THREE.Group();
       elbow.position.y = -d.upperArm + S * 0.12;
       shoulder.add(elbow);
-      elbow.add(seg(S * 0.9, d.lowerArm, S * 0.9, spec.sleeves === 'long' ? shirtPlain : skin));
+      elbow.add(seg(S * 0.9, d.lowerArm, S * 0.9, sleeve || (spec.sleeves === 'long' ? shirtPlain : skin)));
       const hand = new THREE.Group();
       hand.position.y = -d.lowerArm;
       elbow.add(hand);
-      const handMesh = block(S * 0.9, S * 0.35, S * 0.9, skin, 0.03);
+      const handMesh = block(S * 0.9, S * 0.35, S * 0.9, hands, 0.03);
       handMesh.position.y = -S * 0.12;
       hand.add(handMesh);
       this.arms[side] = { shoulder, elbow, hand, sx };
@@ -206,6 +248,23 @@ export class BlockCharacter {
           p.position.set((i - 1.5) * hs * 0.3, top + hs * 0.2, zz * hs * 0.5);
           acc.add(p);
         }
+        break;
+      }
+      case 'hood': {
+        const hm = mat(spec.hood || spec.accent, { roughness: 0.85 });
+        const hl = mat(spec.hoodLining || '#141414', { roughness: 0.9 });
+        acc.add(at(block(hs * 1.34, hs * 0.2, hs * 1.3, hm, 0.08), 0, top + hs * 0.06, -hs * 0.04));
+        acc.add(at(block(hs * 1.34, hs * 1.25, hs * 0.2, hm, 0.06), 0, top - hs * 0.55, -hs * 0.6));
+        for (const sx of [-1, 1]) {
+          acc.add(at(block(hs * 0.16, hs * 1.15, hs * 1.28, hm, 0.05), sx * hs * 0.62, top - hs * 0.5, -hs * 0.03));
+          // dark inner edge that frames the face
+          acc.add(at(block(hs * 0.06, hs * 1.0, hs * 0.08, hl, 0.02), sx * hs * 0.57, top - hs * 0.5, hs * 0.58));
+        }
+        acc.add(at(block(hs * 1.1, hs * 0.06, hs * 0.08, hl, 0.02), 0, top - hs * 0.04, hs * 0.58));
+        // drape over the shoulders
+        const drape = block(hs * 1.9, hs * 0.38, hs * 1.3, hm, 0.08);
+        drape.position.set(0, -hs * 0.55, -hs * 0.05);
+        acc.add(drape);
         break;
       }
       case 'bald': break;

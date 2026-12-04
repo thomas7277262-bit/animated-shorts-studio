@@ -13,6 +13,7 @@ import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { DEMO_STORYBOARD } from '../src/story/demo.js';
 import { DEMO_GIANT } from '../src/story/demo-giant.js';
+import { DOOM_HISTORY } from '../src/story/doom-history.js';
 import { generateStory } from '../src/story/generator.js';
 import { buildTimeline, collectLines } from '../src/story/timeline.js';
 import { generateMusic, sfx as makeSfx, mix, encodeWav, ambience, SR } from '../src/audio/synth.js';
@@ -55,7 +56,8 @@ const RES = { '720p': [720, 1280], '1080p': [1080, 1920], '1440p': [1440, 2560],
 
 async function main() {
   for (const tool of ['ffmpeg', 'ffprobe', 'espeak-ng']) if (!have(tool)) throw new Error(`${tool} is not installed (see docs/SETUP.md)`);
-  const [width, height] = RES[opt.res] || RES['1080p'];
+  const resKey = (opt.res || '1080p').replace(/-wide$/, '');
+  let [width, height] = RES[resKey] || RES['1080p'];
   const fps = Number(opt.fps);
   const outFile = path.resolve(opt.out);
   const workDir = outFile.replace(/\.mp4$/, '') + '_work';
@@ -66,7 +68,7 @@ async function main() {
   let sb;
   if (opt.storyboard) sb = JSON.parse(fs.readFileSync(opt.storyboard, 'utf8'));
   else if (opt['storyboard-b64']) sb = JSON.parse(Buffer.from(opt['storyboard-b64'], 'base64').toString('utf8'));
-  else if (opt.demo) sb = structuredClone(opt['demo-name'] === 'stickman' ? DEMO_STORYBOARD : DEMO_GIANT);
+  else if (opt.demo) sb = structuredClone({ stickman: DEMO_STORYBOARD, doom: DOOM_HISTORY }[opt['demo-name']] || DEMO_GIANT);
   else sb = generateStory({ idea: opt.idea || '', characters: opt.characters ? opt.characters.split(',') : undefined, duration: Number(opt.duration || 30), seed: Number(opt.seed || Date.now() % 100000) });
   if (opt.duration) sb.targetDuration = Number(opt.duration);
   if (opt.voice) sb.narratorVoice = opt.voice;
@@ -75,6 +77,8 @@ async function main() {
   if (opt['voice-volume']) sb.voiceVolume = Number(opt['voice-volume']);
   if (opt['sfx-volume']) sb.sfxVolume = Number(opt['sfx-volume']);
   if (opt.captions) sb.captionStyle = opt.captions;
+  // landscape (16:9) for long-form explainers: storyboard "aspect" or a "-wide" resolution
+  if ((sb.aspect === '16:9' || /-wide$/.test(opt.res || '')) && height > width) [width, height] = [height, width];
   const voiceVolume = sb.voiceVolume ?? 1;
   const sfxVolume = sb.sfxVolume ?? 1;
   fs.writeFileSync(path.join(workDir, 'storyboard.json'), JSON.stringify(sb, null, 2));

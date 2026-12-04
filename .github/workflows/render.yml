@@ -30,9 +30,14 @@ on:
         options: ["30", "60"]
         default: "30"
       demo:
-        description: "Render the built-in 15 s demo story"
+        description: "Render a built-in demo story"
         type: boolean
         default: false
+      demo_name:
+        description: "Which demo (giant = 15 s short, doom = 2.5 min 16:9 explainer)"
+        type: choice
+        options: ["giant", "stickman", "doom"]
+        default: "giant"
       render_id:
         description: "ID (set by the dashboard)"
         required: false
@@ -74,10 +79,11 @@ jobs:
           RES: ${{ inputs.resolution }}
           FPS: ${{ inputs.fps }}
           DEMO: ${{ inputs.demo }}
+          DEMO_NAME: ${{ inputs.demo_name }}
         run: |
           ARGS=(--out output/video.mp4 --res "$RES" --fps "$FPS" --workers 4)
           if [ -n "$SB" ]; then ARGS+=(--storyboard-b64 "$SB")
-          elif [ "$DEMO" = "true" ]; then ARGS+=(--demo)
+          elif [ "$DEMO" = "true" ]; then ARGS+=(--demo --demo-name "$DEMO_NAME")
           else ARGS+=(--idea "$IDEA" --duration "$DURATION"); fi
           node render/cli.js "${ARGS[@]}"
 

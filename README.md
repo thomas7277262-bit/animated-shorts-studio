@@ -48,10 +48,29 @@ npm test                         # unit tests
 npm run demo                     # 15 s demo → output/demo.mp4 (1080p)
 node render/cli.js --demo --res 4k --out output/demo-4k.mp4
 node render/cli.js --idea "a wizard who sneezes magic" --duration 30
+node render/cli.js --demo --demo-name doom --out output/doom.mp4   # 2.5 min 16:9 explainer
+node scripts/snap-story.mjs doom output/snaps 960x540           # quick still frames
 npm run dev                      # dashboard dev server
 ```
 
 Requires `ffmpeg` and `espeak-ng` (the GitHub workflow installs them).
+
+### Long-form explainers (16:9)
+
+`src/story/doom-history.js` is a landscape "Entire History of…" explainer. Storyboards
+can set `aspect: '16:9'` (or pass `--res 1080p-wide`), `captionStyle: 'explainer'`
+(short white captions), `camFill: true` (a soft light that follows the camera for
+night scenes) and per-beat `callouts`: big white words with hand-drawn arrows,
+placed in screen fractions:
+
+```js
+callouts: [{ text: 'broken', x: 0.76, y: 0.18, size: 0.15, when: 0.2, end: 1,
+             arrow: { from: [0.72, 0.27], to: [0.56, 0.36], bend: -0.3 } }]
+```
+
+Blocky characters also support `mask`, `eyeGlow`, `hairStyle: 'hood'`, `cape`, `clasps`,
+metal `arms`/`hands`/`pantsMetal` and `scar`; new props: `flames`, burning houses,
+`throne`, `banner`, `machine`, `forge`, `portal`.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it works.
 

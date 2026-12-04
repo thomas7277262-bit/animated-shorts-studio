@@ -85,7 +85,7 @@ export function buildTimeline(storyboard, opts = {}) {
   storyboard.scenes.forEach((sc) => sc.cast.forEach((c) => want.add(c.id)));
   for (const id of want) characters[id] = { ...(storyboard.characterOverrides?.[id] || {}), ...CHARACTER_LIBRARY[id] };
 
-  const scenes = [], lines = [], sfx = [];
+  const scenes = [], lines = [], sfx = [], callouts = [];
   let clock = 0, k = 0;
   storyboard.scenes.forEach((sc, si) => {
     const scene = {
@@ -93,7 +93,7 @@ export function buildTimeline(storyboard, opts = {}) {
       cast: sc.cast.map((c) => ({ id: c.id, start: c.at || [0, 0], face: c.face ?? 0 })),
       tracks: {}, shots: [], fx: [], emotes: [], comic: [],
       transitionIn: si === 0 ? null : { type: sc.transition || 'fade', dur: sc.transitionDur || 0.5 },
-      envOptions: sc.envOptions, lighting: sc.lighting || 'day', weather: sc.weather || null, ambience: sc.ambience || null, music: sc.music || null,
+      fill: sc.fill, envOptions: sc.envOptions, lighting: sc.lighting || 'day', weather: sc.weather || null, ambience: sc.ambience || null, music: sc.music || null,
       props: (sc.props || []).map((p, i) => ({ id: p.id || `p${i}`, ...p })),
       lightningTimes: [],
     };
@@ -144,6 +144,12 @@ export function buildTimeline(storyboard, opts = {}) {
         sfx.push({ t: at(c.when), name: 'pop', gain: 0.7 });
       }
       for (const s of b.sfx || []) sfx.push({ t: at(s.when), name: s.name, gain: s.gain ?? 0.8 });
+      for (const c of b.callouts || []) {
+        const t0 = at(c.when);
+        const t1 = c.end !== undefined ? at(c.end) : t0 + (c.dur || 1.6);
+        callouts.push({ ...c, t0, t1 });
+        if (c.sfx !== false) sfx.push({ t: t0, name: c.sfx || 'pop', gain: 0.55 });
+      }
       for (const d of b.destroy || []) {
         const prop = scene.props.find((p) => p.id === d.prop);
         if (!prop) continue;
@@ -181,10 +187,11 @@ export function buildTimeline(storyboard, opts = {}) {
   sfx.sort((a, b) => a.t - b.t);
   return {
     version: 1, title: storyboard.title, seed: storyboard.seed || 7, fps, width, height,
-    duration: clock, characters, scenes, lines, sfx: sfx.filter((s) => s.t >= 0 && s.t < clock),
+    duration: clock, characters, scenes, lines, callouts, sfx: sfx.filter((s) => s.t >= 0 && s.t < clock),
     music: { mood: storyboard.mood || 'adventure', gain: storyboard.musicVolume ?? 0.35, bpm: storyboard.bpm },
     volumes: { narration: storyboard.voiceVolume ?? 1, music: storyboard.musicVolume ?? 0.35, effects: storyboard.sfxVolume ?? 1 },
     captionStyle: storyboard.captionStyle || 'yellow',
+    camFill: !!storyboard.camFill, landscapeFraming: storyboard.landscapeFraming,
     narratorVoice: storyboard.narratorVoice || 'storyteller',
   };
 }

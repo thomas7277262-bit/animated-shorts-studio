@@ -25,11 +25,13 @@ export function createFaceCanvas() {
 
 // state: { expr, blink (0 open..1 closed), mouth (0..1 talk openness), lookX, lookY }
 export function faceKey(spec, s) {
+  if (spec.mask) return `mask|${s.expr === 'angry' ? 'a' : 'n'}`;
   return `${spec.skin || ''}|${s.expr}|${Math.round(s.blink * 4)}|${Math.round(s.mouth * 6)}|${Math.round(s.lookX * 4)}|${Math.round(s.lookY * 4)}`;
 }
 
 export function drawFace(canvas, spec, s) {
   const g = canvas.getContext('2d');
+  if (spec.mask) { drawMask(g, spec, s); return; }
   g.fillStyle = spec.skin || '#ffffff';
   g.fillRect(0, 0, W, H);
   g.lineCap = 'round';
@@ -90,6 +92,7 @@ export function drawFace(canvas, spec, s) {
       g.beginPath(); g.ellipse(tx2, ty2, 0.035 * S, 0.06 * S, 0, 0, Math.PI * 2); g.fill();
     }
   }
+  if (spec.scar) drawScar(g, spec.scar === 'heavy');
   if (expr === 'scared') {
     g.fillStyle = 'rgba(90,180,255,0.9)';
     const [sx, sy] = P(0.55, 0.32);
@@ -255,4 +258,76 @@ function drawHeart(g, x, y, r, color) {
   g.bezierCurveTo(x - r * 1.2, y - r * 0.1, x - r * 0.6, y - r * 1.0, x, y - r * 0.4);
   g.bezierCurveTo(x + r * 0.6, y - r * 1.0, x + r * 1.2, y - r * 0.1, x, y + r * 0.7);
   g.fill();
+}
+
+/** Burn scar over one side of the face (viewer's right). */
+function drawScar(g, heavy) {
+  g.save();
+  g.fillStyle = heavy ? 'rgba(196,72,72,0.75)' : 'rgba(205,90,90,0.6)';
+  g.beginPath();
+  const pts = heavy
+    ? [[0.02, 0.42], [0.25, 0.47], [0.55, 0.36], [0.6, -0.1], [0.42, -0.42], [0.12, -0.38], [0.06, -0.05], [0.14, 0.18]]
+    : [[0.38, 0.24], [0.52, 0.26], [0.6, 0.02], [0.5, -0.18], [0.36, -0.1], [0.42, 0.08]];
+  pts.forEach(([x, y], i) => { const [px, py] = P(x, y); i ? g.lineTo(px, py) : g.moveTo(px, py); });
+  g.closePath(); g.fill();
+  // stitch marks
+  g.strokeStyle = 'rgba(90,20,20,0.85)'; g.lineWidth = 0.014 * S;
+  const st = heavy ? [[0.1, -0.2], [0.22, -0.28], [0.34, -0.3], [0.48, 0.2], [0.5, 0.05]] : [[0.46, 0.12], [0.52, -0.02]];
+  for (const [x, y] of st) {
+    const [a, b] = P(x, y); const [c, d] = P(x + 0.03, y - 0.07);
+    g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke();
+  }
+  g.restore();
+}
+
+/** A riveted steel mask: eye slits, brow ridge, mouth grille. */
+function drawMask(g, spec, s) {
+  const steel = spec.skin || '#a9b2bb';
+  g.fillStyle = steel; g.fillRect(0, 0, W, H);
+  const [cx0, top] = P(0, 0.75);
+  const [, bottom] = P(0, -0.75);
+  const grd = g.createLinearGradient(0, top, 0, bottom);
+  grd.addColorStop(0, 'rgba(255,255,255,0.22)'); grd.addColorStop(0.5, 'rgba(255,255,255,0)'); grd.addColorStop(1, 'rgba(0,0,0,0.25)');
+  g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  const ink = '#1b1f24';
+  const angry = s.expr === 'angry';
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  // centre seam
+  g.strokeStyle = 'rgba(40,46,54,0.55)'; g.lineWidth = 0.012 * S;
+  g.beginPath(); g.moveTo(...P(0, 0.55)); g.lineTo(...P(0, -0.6)); g.stroke();
+  // brow ridge
+  g.strokeStyle = 'rgba(30,34,40,0.7)'; g.lineWidth = 0.03 * S;
+  g.beginPath(); g.moveTo(...P(-0.5, 0.3)); g.quadraticCurveTo(...P(0, angry ? 0.18 : 0.26), ...P(0.5, 0.3)); g.stroke();
+  // eye slits (glow added in 3D)
+  g.fillStyle = ink;
+  for (const sx of [-1, 1]) {
+    g.beginPath();
+    g.moveTo(...P(sx * 0.1, angry ? 0.12 : 0.16));
+    g.lineTo(...P(sx * 0.46, 0.2));
+    g.lineTo(...P(sx * 0.44, 0.1));
+    g.lineTo(...P(sx * 0.12, 0.07));
+    g.closePath(); g.fill();
+  }
+  // nose ridge
+  g.strokeStyle = 'rgba(30,34,40,0.45)'; g.lineWidth = 0.02 * S;
+  g.beginPath(); g.moveTo(...P(-0.07, 0.02)); g.lineTo(...P(-0.09, -0.16)); g.lineTo(...P(0.09, -0.16)); g.lineTo(...P(0.07, 0.02)); g.stroke();
+  // mouth grille
+  g.fillStyle = ink;
+  for (let i = 0; i < 5; i++) {
+    const x = -0.16 + i * 0.08;
+    const [a, b] = P(x - 0.018, -0.27); const [c, d] = P(x + 0.018, -0.42);
+    g.fillRect(a, b, c - a, d - b);
+  }
+  // cheek plates + rivets
+  g.strokeStyle = 'rgba(30,34,40,0.4)'; g.lineWidth = 0.014 * S;
+  for (const sx of [-1, 1]) {
+    g.beginPath(); g.moveTo(...P(sx * 0.3, -0.05)); g.lineTo(...P(sx * 0.28, -0.5)); g.stroke();
+    for (const [x, y] of [[0.5, 0.42], [0.55, -0.1], [0.42, -0.5]]) {
+      g.fillStyle = 'rgba(60,66,74,0.9)';
+      g.beginPath(); g.arc(...P(sx * x, y), 0.022 * S, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.5)';
+      g.beginPath(); g.arc(...P(sx * x - 0.006, y + 0.006), 0.008 * S, 0, Math.PI * 2); g.fill();
+    }
+  }
+  void cx0;
 }

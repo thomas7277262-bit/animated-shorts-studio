@@ -27,7 +27,7 @@ export const CHROME_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftsha
 
 async function openPage(url, timeline, width, height) {
   const browser = await chromium.launch({ args: CHROME_ARGS });
-  const page = await browser.newPage({ viewport: { width: Math.min(width, 1080), height: Math.min(height, 1920) } });
+  const page = await browser.newPage({ viewport: { width: Math.min(width, width > height ? 1920 : 1080), height: Math.min(height, width > height ? 1080 : 1920) } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });

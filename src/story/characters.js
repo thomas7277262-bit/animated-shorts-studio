@@ -124,4 +124,67 @@ export const CREATURE_LIBRARY = {
   titan: { id: 'titan', name: 'The Shadow Titan', kind: 'creature', model: 'beast', scale: 3.2, color: '#1e1b29', belly: '#2c2838', spikes: '#3a3150', glow: '#ff2a2a', accent: '#ff2a2a', personality: 'unknown' },
 };
 
-Object.assign(CHARACTER_LIBRARY, BLOCKY_CHARACTERS, CREATURE_LIBRARY);
+// ---------------------------------------------------------------------------
+// Cast for the "Entire History of Doctor Doom" explainer (our own blocky
+// designs of the characters being explained).
+const VICTOR_BASE = {
+  style: 'blocky', skin: '#e3b08a', hair: '#1b1410', hairStyle: 'default', eyeStyle: 'determined', brows: 'thick', cheeks: false,
+  shirt: '#2f5d3a', shirtDetail: 'tunic', shirtAccent: '#1d3b25', pants: '#2a2a30', shoes: '#1a1a1a', accent: '#3fae5a',
+  voice: { espeak: 'en-gb+m3', pitch: 38, speed: 155 },
+};
+export const DOOM_CAST = {
+  doom: {
+    id: 'doom', name: 'Doctor Doom', role: 'villain', style: 'blocky', height: 1.12,
+    mask: true, skin: '#a7b0b9', eyeGlow: '#45ff7a', hairStyle: 'hood', hood: '#2e6b3c', hoodLining: '#0f1f14',
+    cape: '#25592f', clasps: '#d9a636', shirt: '#2e6b3c', shirtDetail: 'tunic', shirtAccent: '#1f4a2a', belt: '#5a4a2a',
+    arms: '#8f99a3', hands: '#9aa4ae', pants: '#8f99a3', pantsMetal: true, shoes: '#6d757e', accent: '#45ff7a',
+    voice: { espeak: 'en-gb-x-rp+m1', pitch: 22, speed: 140 }, personality: 'genius monarch, proud beyond measure',
+  },
+  victorKid: { ...VICTOR_BASE, id: 'victorKid', name: 'Young Victor', role: 'kid', height: 0.78, hairStyle: 'spiky', eyeStyle: 'round', brows: 'normal' },
+  victor: { ...VICTOR_BASE, id: 'victor', name: 'Victor', role: 'hero', height: 1.04 },
+  victorScar: { ...VICTOR_BASE, id: 'victorScar', name: 'Victor', role: 'hero', height: 1.04, scar: 'light' },
+  victorBurned: { ...VICTOR_BASE, id: 'victorBurned', name: 'Victor', role: 'hero', height: 1.04, scar: 'heavy', hairStyle: 'hood', hood: '#5a4a3a', hoodLining: '#1d1610', shirt: '#6b5a48', shirtAccent: '#4a3d30' },
+  cynthia: {
+    id: 'cynthia', name: 'Cynthia', role: 'mother', style: 'blocky', height: 0.98,
+    skin: '#d9a07a', hair: '#24140d', hairStyle: 'long', eyeStyle: 'lashes', brows: 'thin', cheeks: true,
+    shirt: '#6b3fa0', shirtDetail: 'dress', shirtAccent: '#e0b84a', pants: '#4a2a73', shoes: '#2a1a10', sleeves: 'long', accent: '#b388ff',
+    voice: { espeak: 'en-gb+f3', pitch: 62, speed: 155 },
+  },
+  werner: {
+    id: 'werner', name: 'Werner', role: 'father', style: 'blocky', height: 1.02,
+    skin: '#dca684', hair: '#6a5a4a', hairStyle: 'default', eyeStyle: 'sleepy', brows: 'bushy', cheeks: false,
+    shirt: '#7a5a3a', shirtDetail: 'zip', shirtAccent: '#e8e0d0', pants: '#3a3028', shoes: '#2a1a10', sleeves: 'long', accent: '#c9a36b',
+    voice: { espeak: 'en-gb+m1', pitch: 30, speed: 145 },
+  },
+  reed: {
+    id: 'reed', name: 'Reed Richards', role: 'rival', style: 'blocky', height: 1.06,
+    skin: '#f0c7a3', hair: '#4a3020', hairStyle: 'default', eyeStyle: 'round', brows: 'normal', cheeks: false,
+    shirt: '#1f5fbf', shirtDetail: 'stripe', shirtAccent: '#0f2f60', pants: '#1f5fbf', shoes: '#111111', sleeves: 'long', accent: '#4a90ff',
+    voice: { espeak: 'en-us+m3', pitch: 50, speed: 165 },
+  },
+  baron: {
+    id: 'baron', name: 'The Baron', role: 'tyrant', style: 'blocky', height: 1.04,
+    skin: '#efc39b', hair: '#3a2a1a', hairStyle: 'crown', eyeStyle: 'sleepy', brows: 'thick', cheeks: true,
+    shirt: '#8a1c2b', shirtDetail: 'tie', shirtAccent: '#e0b84a', pants: '#2a1a20', shoes: '#111', sleeves: 'long', accent: '#c0392b',
+    voice: { espeak: 'en-gb+m2', pitch: 35, speed: 150 },
+  },
+  guard1: {
+    id: 'guard1', name: 'Guard', role: 'guard', style: 'blocky', height: 1.06,
+    skin: '#d9a679', shirt: '#7d8794', shirtDetail: 'armor', shirtAccent: '#8a1c2b', pants: '#4a4f57', shoes: '#2b2b2b',
+    hairStyle: 'helmet', accent: '#8a1c2b', eyeStyle: 'determined', brows: 'thick', cheeks: false,
+    voice: { espeak: 'en-gb+m4', pitch: 38, speed: 158 },
+  },
+  monk: {
+    id: 'monk', name: 'Monk', role: 'monk', style: 'blocky', height: 0.98,
+    skin: '#d8a27c', hairStyle: 'bald', eyeStyle: 'sleepy', brows: 'thin', cheeks: false,
+    shirt: '#e07b1f', shirtDetail: 'robe', shirtAccent: '#a8451a', pants: '#e07b1f', shoes: '#5a3a1a', sleeves: 'long', accent: '#e07b1f',
+    voice: { espeak: 'en-us+m1', pitch: 40, speed: 140 },
+  },
+};
+DOOM_CAST.guard2 = { ...DOOM_CAST.guard1, id: 'guard2', height: 1.02 };
+DOOM_CAST.monk2 = { ...DOOM_CAST.monk, id: 'monk2', height: 0.94 };
+DOOM_CAST.doomArmy1 = { ...DOOM_CAST.guard1, id: 'doomArmy1', shirtAccent: '#2e6b3c', accent: '#2e6b3c' };
+DOOM_CAST.doomArmy2 = { ...DOOM_CAST.doomArmy1, id: 'doomArmy2', height: 1.02 };
+CREATURE_LIBRARY.demon = { id: 'demon', name: 'The Demon', kind: 'creature', model: 'beast', scale: 2.2, color: '#4a0c10', belly: '#2a0608', spikes: '#ff5a1f', glow: '#ff3b1f', accent: '#ff3b1f', personality: 'makes deals' };
+
+Object.assign(CHARACTER_LIBRARY, BLOCKY_CHARACTERS, CREATURE_LIBRARY, DOOM_CAST);

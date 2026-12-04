@@ -207,6 +207,14 @@ export function animateEnvironment(group, t) {
       }
       o.geometry.attributes.position.needsUpdate = true;
     }
+    if (o.userData.flicker !== undefined) {
+      const k = o.userData.flicker;
+      const f = 1 + Math.sin(t * 11 + k * 7.3) * 0.16 + Math.sin(t * 23 + k * 3.1) * 0.08;
+      o.scale.set(o.userData.fs * (2 - f) * 0.9 + o.userData.fs * 0.1, o.userData.fs * f, o.userData.fs * (2 - f) * 0.9 + o.userData.fs * 0.1);
+    }
+    if (o.userData.pulse !== undefined) {
+      o.material.opacity = 0.55 + Math.sin(t * 4 + o.userData.pulse) * 0.25;
+    }
     if (o.userData.spin) o.rotation.y = t * o.userData.spin;
     if (o.userData.spinZ) o.rotation.z = t * o.userData.spinZ;
     if (o.userData.bob) o.position.y = o.userData.bobBase + Math.sin(t * 2 + o.userData.bob) * 0.1;

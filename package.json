@@ -10,7 +10,9 @@
     "render": "node render/cli.js",
     "demo": "node render/cli.js --demo --out output/demo.mp4",
     "test": "node --test test/*.test.js",
-    "snap": "node scripts/snap.mjs"
+    "snap": "node scripts/snap.mjs",
+    "docu": "node render/docu-cli.js",
+    "docu:stills": "node scripts/docu-stills.mjs"
   },
   "license": "MIT",
   "dependencies": {

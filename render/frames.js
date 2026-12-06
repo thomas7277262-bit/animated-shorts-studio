@@ -69,9 +69,9 @@ async function renderSegment({ url, timeline, width, height, fps, from, to, outF
 }
 
 /** Render the whole timeline to a silent MP4 (no subtitles yet). */
-export async function renderVideo({ timeline, width, height, fps, distDir, workDir, outFile, workers = 2, crf = 14, quality = 0.93 }) {
+export async function renderVideo({ timeline, width, height, fps, distDir, workDir, outFile, workers = 2, crf = 14, quality = 0.93, page = 'render.html' }) {
   const srv = await serveDir(distDir);
-  const url = `http://127.0.0.1:${srv.address().port}/render.html`;
+  const url = `http://127.0.0.1:${srv.address().port}/${page}`;
   const total = Math.round(timeline.duration * fps);
   workers = Math.max(1, Math.min(workers, Math.ceil(total / 30)));
   const per = Math.ceil(total / workers);
@@ -102,9 +102,9 @@ export async function renderVideo({ timeline, width, height, fps, distDir, workD
 }
 
 /** Render a handful of still frames (used for scene previews and tests). */
-export async function renderStills({ timeline, width, height, times, distDir }) {
+export async function renderStills({ timeline, width, height, times, distDir, pageFile = 'render.html' }) {
   const srv = await serveDir(distDir);
-  const url = `http://127.0.0.1:${srv.address().port}/render.html`;
+  const url = `http://127.0.0.1:${srv.address().port}/${pageFile}`;
   const { browser, page } = await openPage(url, timeline, width, height);
   const out = [];
   for (const t of times) {

@@ -1,0 +1,36 @@
+{
+  "film": "doom-teaser",
+  "title": "THE ENTIRE HISTORY OF DOCTOR DOOM",
+  "narration": "narration.mp3",
+  "voice": "ElevenLabs – Connery (Deep & Immersive Documentary), eleven_v4",
+  "duration": 63.5,
+  "captions": [
+    [0.00, 2.72, "He has stolen the power of gods..."],
+    [2.80, 5.36, "...and rebuilt the universe in his own image."],
+    [8.88, 11.20, "But he was born Victor Von Doom,"],
+    [11.28, 13.92, "a poor Romani boy in the mountains of Latveria."],
+    [14.40, 16.24, "His mother, a sorceress,"],
+    [16.40, 18.56, "lost her soul to the demon Mephisto."],
+    [18.96, 22.24, "His father, a healer, froze to death protecting him."],
+    [22.64, 26.16, "And Victor swore... he would never be powerless again."],
+    [26.72, 30.64, "A genius in his youth, he won a place at an American university,"],
+    [30.72, 33.92, "where he met his greatest rival: Reed Richards."],
+    [34.16, 36.32, "Reed warned him his machine was flawed."],
+    [36.72, 38.40, "Victor refused to listen."],
+    [38.80, 41.12, "The explosion scarred his face..."],
+    [41.20, 42.80, "...and his pride, forever."],
+    [43.28, 46.56, "In the mountains of Tibet, he forged a mask of iron,"],
+    [46.64, 48.64, "and put it on while it still burned."],
+    [49.04, 51.60, "He returned home... and took a kingdom."],
+    [52.16, 55.28, "Science. Sorcery. Absolute will."],
+    [55.76, 57.20, "Villain... or savior?"]
+  ],
+  "titles": [
+    { "start": 6.9, "end": 8.7, "text": "DOCTOR DOOM", "style": "Hero" },
+    { "start": 9.2, "end": 12.4, "text": "LATVERIA · EASTERN EUROPE", "style": "Place" },
+    { "start": 31.0, "end": 34.0, "text": "EMPIRE STATE UNIVERSITY · NEW YORK", "style": "Place" },
+    { "start": 43.4, "end": 46.4, "text": "THE HIMALAYAS · TIBET", "style": "Place" },
+    { "start": 57.7, "end": 63.2, "text": "THE ENTIRE HISTORY OF", "style": "EndSmall" },
+    { "start": 58.2, "end": 63.2, "text": "DOCTOR DOOM", "style": "EndBig" }
+  ]
+}

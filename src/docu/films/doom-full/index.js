@@ -31,3 +31,5 @@ export const DOOM_FULL = {
   chapters,
   flashes: SHOTS.filter((s) => BOOMS.has(s.tag)).map((s) => ({ t: s.start + 0.35, dur: 0.6, amount: 0.7 })),
 };
+
+export const DOOM_THUMB = { id: 'doom-thumb', title: 'thumbnail', duration: 5, fadeIn: 0, fadeOut: 0, shots: [{ start: 0, end: 5, build: (ctx) => SETS.thumb(ctx, 'x', 1) }] };

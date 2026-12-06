@@ -501,3 +501,30 @@ S.legacy = (ctx, v, seed) => {
   const map = { tyrant: () => S.bots(ctx, 'wake', seed), genius: () => reuse(TZ.shotPowers, { t0: 0.4, cam: { kind: 'orbit', target: [0, 1.4, 0], dist: 4.6, h: 1.4 } })(ctx), sorcerer: () => S.sorcerer(ctx, 'cast', seed), king: () => reuse(TZ.shotThrone, { t0: 1.6, cam: { kind: 'push', target: [0, 2.2, -8.9], dist: 6, h: 2.1 } })(ctx) };
   return (map[v] || map.king)();
 };
+
+// YouTube thumbnail: Doom bust on the right third, burning green eyes, energy in hand, bright cosmic burst
+S.thumb = (ctx) => {
+  const { scene, camera } = stage(ctx, { fov: 30 });
+  cosmicBackdrop(scene, { seed: 7, colors: ['#ff7a1a', '#1ad8c8', '#ffcf3a', '#ff3a6a'], bright: 0.3, stars: 1500 });
+  const rays = new THREE.Group(); rays.position.set(0.25, 1.95, -3); scene.add(rays);
+  for (let i = 0; i < 18; i++) rays.add(mesh(G.plane(0.5, 30), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffb43a' : '#3affd8', transparent: true, opacity: 0.045, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), [0, 0, 0], [0, 0, i / 18 * Math.PI], null, false));
+  const burst = glow('#ff7a2a', 2.2, 0.3); burst.position.set(0.25, 1.95, -2.5); scene.add(burst);
+  const d = person('doom'); d.rotation.y = -0.35; scene.add(d);
+  const J = d.userData.J, hr = J.headRadius;
+  const eyes = [glow('#3aff7a', 0.07), glow('#3aff7a', 0.07)];
+  eyes.forEach((e, i) => { e.position.set((i ? -1 : 1) * hr * 0.31, hr * 1.07, hr * 0.98); J.head.add(e); });
+  const orb = glow('#7affb0', 0.01); const orb2 = orb;
+  
+  const r = rng(5); const pt = Array.from({ length: 120 }, () => [r(), r(), r()]);
+  scene.add(energy('#9affc8', 120, (i, t, o) => { const [a, b, c] = pt[i]; const hp = J.handR.getWorldPosition(new THREE.Vector3()); const ang = a * 6.28 + t; const R = 0.08 + b * 0.25; o.x = hp.x + Math.cos(ang) * R; o.y = hp.y + Math.sin(ang * 1.3) * R; o.z = hp.z + (c - 0.5) * 0.2; o.a = 0; o.s = 0.5 + c; }, 0.03));
+  const warm = new THREE.SpotLight('#ff8a2a', 18, 10, 0.6, 0.5, 1.2); warm.position.set(2.5, 2.5, 1); warm.target = J.head; scene.add(warm);
+  const cool = new THREE.SpotLight('#2ad0ff', 22, 10, 0.6, 0.5, 1.2); cool.position.set(-2, 2.2, -0.5); cool.target = J.head; scene.add(cool);
+  const key = new THREE.SpotLight('#ffffff', 3, 10, 0.6, 0.6, 1.2); key.position.set(0.3, 2.4, 3); key.target = J.head; scene.add(key);
+  scene.add(new THREE.HemisphereLight('#d8e8ff', '#3a2a40', 0.25));
+  return { scene, camera, update(t) {
+    d.userData.pose({ armR: [0.05, 0, -0.15], elbowR: -0.2, armL: [0.05, 0, 0.2], head: [0.04, 0.12, 0], torso: [0, 0.1, 0] });
+    d.userData.face({ glow: 2.5, glowColor: '#9affc0' });
+    J.cloak.userData.update(t, 0.5, 0.4);
+    look(camera, [-0.36, 1.66, 1.5], [-0.46, 1.6, 0]);
+  } };
+};

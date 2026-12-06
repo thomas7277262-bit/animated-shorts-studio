@@ -1,9 +1,10 @@
 # YouTube package: The Entire History of Doctor Doom
 
 ## Title options
-1. **The Entire History of Doctor Doom (Animated Documentary)**
-2. Doctor Doom: The Complete Story, From Latveria to God Emperor
-3. How Victor von Doom Became Marvel's Greatest Villain | Full History
+1. **Doctor Doom: The Full Story** (short pick)
+2. The Entire History of Doctor Doom (Animated Documentary)
+3. Doctor Doom: The Complete Story, From Latveria to God Emperor
+4. How Victor von Doom Became Marvel's Greatest Villain | Full History
 
 ## Description
 When all of reality ended, one man was left standing, and he made himself its god.

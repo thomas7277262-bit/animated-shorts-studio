@@ -110,10 +110,10 @@ async function main() {
     'eq=contrast=1.07:saturation=1.12:gamma=0.97',
     'colorbalance=rs=0.02:bs=-0.03:rh=0.03:bh=-0.02',
     'vignette=PI/5',
-    'noise=alls=5:allf=t',
+    'noise=alls=2:allf=t',
     `subtitles=${path.relative(ROOT, ass)}:fontsdir=assets/fonts`,
   ].join(',');
-  run('ffmpeg', ['-y', '-v', 'error', '-i', silent, '-i', wav, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+  run('ffmpeg', ['-y', '-v', 'error', '-i', silent, '-i', wav, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-t', String(script.duration), path.relative(ROOT, outFile)], { cwd: ROOT });
   const probe = run('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate:format=duration,size', '-of', 'compact', outFile]).stdout;
   log('done →', outFile, '\n' + probe);

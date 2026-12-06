@@ -12,7 +12,7 @@ window.__studio = {
     const canvas = document.getElementById('c');
     canvas.width = width; canvas.height = height;
     canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-    player = new DocuPlayer(canvas, film, { width, height });
+    player = new DocuPlayer(canvas, film, { width, height, theme: spec.theme });
     return { ok: true, shots: film.shots.length, duration: film.duration };
   },
   frame(t, quality = 0.92) {

@@ -69,10 +69,11 @@ async function renderSegment({ url, timeline, width, height, fps, from, to, outF
 }
 
 /** Render the whole timeline to a silent MP4 (no subtitles yet). */
-export async function renderVideo({ timeline, width, height, fps, distDir, workDir, outFile, workers = 2, crf = 14, quality = 0.93, page = 'render.html' }) {
+export async function renderVideo({ timeline, width, height, fps, distDir, workDir, outFile, workers = 2, crf = 14, quality = 0.93, page = 'render.html', range = null }) {
   const srv = await serveDir(distDir);
   const url = `http://127.0.0.1:${srv.address().port}/${page}`;
-  const total = Math.round(timeline.duration * fps);
+  const first = Math.round((range?.[0] ?? 0) * fps);
+  const total = Math.round((range ? range[1] - range[0] : timeline.duration) * fps);
   workers = Math.max(1, Math.min(workers, Math.ceil(total / 30)));
   const per = Math.ceil(total / workers);
   let doneFrames = 0;
@@ -87,7 +88,7 @@ export async function renderVideo({ timeline, width, height, fps, distDir, workD
   const segs = [];
   try {
     await Promise.all(Array.from({ length: workers }, (_, k) => {
-      const from = k * per, to = Math.min(total, (k + 1) * per);
+      const from = first + k * per, to = first + Math.min(total, (k + 1) * per);
       const outSeg = path.join(workDir, `seg${k}.mp4`);
       segs[k] = outSeg;
       return renderSegment({ url, timeline, width, height, fps, from, to, outFile: outSeg, crf, quality, onFrame: tick });

@@ -23,7 +23,10 @@ const { values: opt } = parseArgs({ options: {
   'audio-only': { type: 'boolean' },
 } });
 const RES = { '720p': [1280, 720], '1080p': [1920, 1080], '1440p': [2560, 1440], '4k': [3840, 2160] };
-const AUDIO = { 'doom-teaser': () => import('../src/docu/films/doom-teaser-audio.js') };
+const AUDIO = {
+  'doom-teaser': () => import('../src/docu/films/doom-teaser-audio.js'),
+  'doom-full': () => import('../src/docu/films/doom-full-audio.js'),
+};
 
 function writeWavStereo(file, L, R) {
   const n = L.length, b = Buffer.alloc(44 + n * 4);
@@ -80,7 +83,8 @@ function buildAss(script, w, h) {
     if (t.style === 'Place') tag = `{\\fad(400,400)}`;
     if (t.style === 'EndSmall') tag = `{\\fad(600,600)\\pos(${w / 2},${S(560)})}`;
     if (t.style === 'EndBig') tag = `{\\fad(700,600)\\pos(${w / 2},${S(660)})\\t(0,4500,\\fscx104\\fscy104)}`;
-    ev.push(`Dialogue: 1,${tc(t.start)},${tc(t.end)},${t.style},,0,0,0,,${tag}${t.text}`);
+    const txt = t.text.replace(/\\(fsp|fs)(\d+(?:\.\d+)?)/g, (_, k, n) => `\\${k}${S(Number(n))}`); // override sizes are authored for 720p
+    ev.push(`Dialogue: 1,${tc(t.start)},${tc(t.end)},${t.style},,0,0,0,,${tag}${txt}`);
   }
   return head + ev.join('\n') + '\n';
 }

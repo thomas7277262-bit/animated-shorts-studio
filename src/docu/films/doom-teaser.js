@@ -887,3 +887,10 @@ export const DOOM_TEASER = {
     { t: 54.7, dur: 0.35, amount: 0.55, color: '#e8fff0' },
   ],
 };
+
+// Reused by the full-length documentary (doom-full).
+export {
+  stage, look, L3, shake, add3, auto, keyLight, pine, mountain, maskProp, throneRoom, makeWagon, snowWorld, labRoom,
+  shotCosmos, shotThrone, shotCamp, shotMother, shotBlizzard, shotVow, shotWorkshop, shotLab, shotExplosion,
+  shotForge, shotKingdom, shotPowers, shotOutro,
+};

@@ -13,7 +13,7 @@ window.__studio = {
     canvas.width = width; canvas.height = height;
     canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
     player = new DocuPlayer(canvas, film, { width, height, theme: spec.theme });
-    return { ok: true, shots: film.shots.length, duration: film.duration };
+    return { ok: true, shots: film.shots.length, duration: film.duration, list: film.shots.map((s) => [s.start, s.end, s.tag || '']) };
   },
   frame(t, quality = 0.92) {
     player.renderFrame(t);

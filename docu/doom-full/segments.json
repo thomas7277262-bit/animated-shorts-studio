@@ -1,0 +1,472 @@
+[
+ {
+  "t": "When all of reality ended, one man was left standing.",
+  "s": [
+   "cosmos:wide",
+   "battle:low"
+  ]
+ },
+ {
+  "t": "He saved what was left of the multiverse. Then he rebuilt it in his own image, and crowned himself its god.",
+  "s": [
+   "battle:orbit",
+   "cosmos:push",
+   "throne:push"
+  ]
+ },
+ {
+  "t": "Kings bowed. Heroes were rewritten. The sun itself answered to his will.",
+  "s": [
+   "kingdom:crowd",
+   "cosmos:sun",
+   "throne:eyes"
+  ]
+ },
+ {
+  "t": "He has fought the Fantastic Four, the Avengers, gods and demons. Many call him the greatest villain Marvel has ever created. To his people, he is simply their king.",
+  "s": [
+   "ff:clash",
+   "hell:duel",
+   "kingdom:crowd",
+   "throne:sit"
+  ]
+ },
+ {
+  "t": "His name is Victor von Doom. And this is his entire history.",
+  "s": [
+   "mask:reveal",
+   "title:main"
+  ]
+ },
+ {
+  "ch": "CHAPTER 1 · BORN HUNTED",
+  "t": "Doctor Doom first appeared in Fantastic Four number five, in July 1962, created by Stan Lee and Jack Kirby.",
+  "s": [
+   "comic:cover",
+   "comic:spin",
+   "comic:pages"
+  ]
+ },
+ {
+  "t": "But the story of the man behind the mask begins long before that, in the small mountain kingdom of Latveria, tucked away in the Banat region of Eastern Europe.",
+  "s": [
+   "map:zoom",
+   "valley:wide",
+   "valley:castle"
+  ]
+ },
+ {
+  "t": "Victor was born into a Romani clan that lived on the edge of society, distrusted and pushed around by the ruling Baron and his soldiers.",
+  "s": [
+   "camp:wide",
+   "camp:fire",
+   "soldiers:march"
+  ]
+ },
+ {
+  "t": "His father, Werner, was a healer, respected for miles around. His mother, Cynthia, was something else entirely: a sorceress.",
+  "s": [
+   "healer:work",
+   "mother:spell"
+  ]
+ },
+ {
+  "t": "Desperate to protect her people from the Baron's persecution, Cynthia made a bargain with the demon Mephisto.",
+  "s": [
+   "mother:candles",
+   "mephisto:rise",
+   "mephisto:deal"
+  ]
+ },
+ {
+  "t": "The power she summoned spiraled out of control, and it killed her. Her soul was dragged down into Mephisto's realm. Victor was still a small child, and he would not learn the truth for years.",
+  "s": [
+   "mother:blast",
+   "hell:fall",
+   "hell:mother",
+   "camp:boy"
+  ]
+ },
+ {
+  "ch": "CHAPTER 2 · THE HEALER",
+  "t": "Years later, the Baron's wife fell gravely ill with cancer. Werner was ordered to save her, under threat of death.",
+  "s": [
+   "manor:bed",
+   "manor:baron"
+  ]
+ },
+ {
+  "t": "When he could not, the Baron branded him a murderer, and sent his soldiers to hunt him down.",
+  "s": [
+   "manor:accuse",
+   "soldiers:march"
+  ]
+ },
+ {
+  "t": "Werner fled into the mountains with his son, through a brutal winter storm.",
+  "s": [
+   "blizzard:walk",
+   "blizzard:wide",
+   "blizzard:close"
+  ]
+ },
+ {
+  "t": "That night, he wrapped Victor in his own coat to keep him alive. By morning, Werner von Doom was dead, frozen in the snow.",
+  "s": [
+   "cave:coat",
+   "cave:dawn",
+   "grave:snow"
+  ]
+ },
+ {
+  "t": "Victor survived, alone. He was taken in by Boris, a loyal friend of the family. And back at the camp, he discovered his mother's hidden trunk of mystic artifacts.",
+  "s": [
+   "grave:boy",
+   "camp:boy",
+   "trunk:open",
+   "trunk:glow"
+  ]
+ },
+ {
+  "t": "Sorcery on one side. Science on the other.",
+  "s": [
+   "trunk:book",
+   "workshop:gears"
+  ]
+ },
+ {
+  "t": "Standing over his father's grave, he swore he would master both, that he would make the world pay, and that one day he would free his mother's soul.",
+  "s": [
+   "vow:close",
+   "vow:wide",
+   "grave:snow"
+  ]
+ },
+ {
+  "ch": "CHAPTER 3 · THE GENIUS",
+  "t": "Victor grew into a brilliant, bitter young man. He built inventions out of scrap, and used them to humiliate the Baron's soldiers at every turn.",
+  "s": [
+   "workshop:wide",
+   "workshop:close",
+   "soldiers:robot"
+  ]
+ },
+ {
+  "t": "Word of his genius spread far beyond Latveria, all the way to America. He was offered a scholarship at Empire State University in New York.",
+  "s": [
+   "letter:read",
+   "city:fly",
+   "campus:wide"
+  ]
+ },
+ {
+  "t": "There he met another prodigy, a young man named Reed Richards. Reed hoped they might become friends. Victor saw only a rival.",
+  "s": [
+   "campus:meet",
+   "campus:reed",
+   "campus:victor"
+  ]
+ },
+ {
+  "t": "Working alone through the night, Victor secretly built a machine designed to reach into the netherworld and contact his mother's spirit.",
+  "s": [
+   "lab:wide",
+   "lab:machine",
+   "lab:portal"
+  ]
+ },
+ {
+  "t": "Reed looked over his calculations and warned him: something was wrong. Victor, too proud to accept help, refused to listen.",
+  "s": [
+   "lab:reed",
+   "lab:board",
+   "lab:refuse"
+  ]
+ },
+ {
+  "ch": "CHAPTER 4 · THE EXPERIMENT",
+  "t": "The machine exploded. The blast scarred Victor's face, and got him expelled from the university.",
+  "s": [
+   "boom:blast",
+   "boom:aftermath",
+   "campus:expelled"
+  ]
+ },
+ {
+  "t": "And for the rest of his life, he would blame Reed Richards for his own mistake.",
+  "s": [
+   "campus:reed",
+   "lab:refuse"
+  ]
+ },
+ {
+  "t": "Here is where the comics disagree. In the early stories, the explosion left Victor horribly disfigured.",
+  "s": [
+   "comic:split",
+   "mirror:shadow"
+  ]
+ },
+ {
+  "t": "But in a later retelling, it left only a small scar, and his own vanity made it far worse. Both versions agree on what came next.",
+  "s": [
+   "mirror:scar",
+   "comic:pages",
+   "himalaya:wide"
+  ]
+ },
+ {
+  "ch": "CHAPTER 5 · THE MASK",
+  "t": "Victor wandered the world until he collapsed in the frozen Himalayas, where a hidden order of Tibetan monks took him in.",
+  "s": [
+   "himalaya:walk",
+   "himalaya:fall",
+   "temple:wide",
+   "temple:monks"
+  ]
+ },
+ {
+  "t": "There he mastered their disciplines, and with their help, forged a suit of armor that combined advanced science with ancient craft.",
+  "s": [
+   "forge:hammer",
+   "forge:sparks",
+   "doom:hero"
+  ]
+ },
+ {
+  "t": "When the faceplate was finished, he pressed it onto his face while the metal was still burning hot.",
+  "s": [
+   "forge:mask",
+   "forge:press",
+   "forge:steam"
+  ]
+ },
+ {
+  "t": "The man known as Victor von Doom was gone. Doctor Doom was born.",
+  "s": [
+   "mask:reveal",
+   "doom:hero"
+  ]
+ },
+ {
+  "ch": "CHAPTER 6 · THE KING",
+  "t": "Doom returned home, overthrew the cruel monarch, King Vladimir, and took the throne of Latveria for himself. He even renamed the capital city Doomstadt.",
+  "s": [
+   "valley:castle",
+   "coup:gate",
+   "coup:king",
+   "throne:sit"
+  ]
+ },
+ {
+  "t": "Under his rule, the streets were clean, the trains ran on time, and no one went hungry.",
+  "s": [
+   "kingdom:streets",
+   "kingdom:train",
+   "kingdom:market"
+  ]
+ },
+ {
+  "t": "But no one was free either. Doom's word was law, and as a head of state, he enjoyed diplomatic immunity. Attacking him meant an international incident.",
+  "s": [
+   "kingdom:statue",
+   "kingdom:guards",
+   "earth:flags"
+  ]
+ },
+ {
+  "t": "And his robot doubles, the Doombots, made sure nobody ever knew whether they were facing the real Doom.",
+  "s": [
+   "bots:line",
+   "bots:wake",
+   "bots:close"
+  ]
+ },
+ {
+  "ch": "CHAPTER 7 · THE RIVAL",
+  "t": "Meanwhile, Reed Richards and his friends had flown into space, been bombarded by cosmic rays, and become the Fantastic Four.",
+  "s": [
+   "rocket:launch",
+   "rocket:rays",
+   "ff:pose"
+  ]
+ },
+ {
+  "t": "In their very first battle, Doom held Sue Storm hostage and forced the team to travel back in time to steal Blackbeard's treasure.",
+  "s": [
+   "ff:clash",
+   "time:platform",
+   "pirate:ship",
+   "pirate:chest"
+  ]
+ },
+ {
+  "t": "It was only the beginning. Doom would later steal the Power Cosmic from the Silver Surfer, and wage a war against Reed that has lasted more than sixty years.",
+  "s": [
+   "beyonder:steal",
+   "ff:clash",
+   "comic:pages"
+  ]
+ },
+ {
+  "t": "Doom never wanted to simply defeat Reed. He wanted to prove, once and for all, that he was the greater mind.",
+  "s": [
+   "chess:wide",
+   "chess:close",
+   "throne:eyes"
+  ]
+ },
+ {
+  "ch": "CHAPTER 8 · SCIENCE AND SORCERY",
+  "t": "To win, Doom was willing to pay any price. In the story Unthinkable, he sacrificed Valeria, the woman he once loved, to demons in exchange for dark magic.",
+  "s": [
+   "ritual:wide",
+   "ritual:valeria",
+   "ritual:demons",
+   "ritual:power"
+  ]
+ },
+ {
+  "t": "Yet the same man helped deliver Sue Storm's daughter, and she was named Valeria in his honor. Doom is cruel, but he lives by a code. His word, once given, is never broken.",
+  "s": [
+   "baby:hold",
+   "baby:light",
+   "throne:sit"
+  ]
+ },
+ {
+  "t": "Through it all, one promise never left him. Every year, Doom battled Mephisto for his mother's soul, and every year, he lost.",
+  "s": [
+   "hell:gate",
+   "hell:duel"
+  ]
+ },
+ {
+  "t": "Then, in Triumph and Torment, with the help of Doctor Strange, he finally won. Cynthia von Doom was set free.",
+  "s": [
+   "hell:strange",
+   "hell:mother",
+   "heaven:rise"
+  ]
+ },
+ {
+  "ch": "CHAPTER 9 · THE THIEF OF GODS",
+  "t": "Twice, Doom stole the power of gods. In the original Secret Wars of 1984, he took the cosmic power of the Beyonder, but his own doubts let it slip away.",
+  "s": [
+   "cosmos:wide",
+   "beyonder:steal",
+   "beyonder:power"
+  ]
+ },
+ {
+  "t": "Then, in Secret Wars of 2015, as the multiverse collapsed, Doom stole the power of the Beyonders themselves.",
+  "s": [
+   "worlds:collide",
+   "worlds:shatter",
+   "beyonder:power"
+  ]
+ },
+ {
+  "t": "He stitched the surviving fragments of reality into Battleworld, and ruled it as God Emperor Doom. Each region answered to a loyal baron. Doctor Strange served as his sheriff. And Sue Storm lived as his wife, with Franklin and Valeria as his children.",
+  "s": [
+   "battle:wide",
+   "battle:orbit",
+   "throne:god"
+  ]
+ },
+ {
+  "t": "It took Reed Richards to bring him down. In the end, Doom admitted the truth he had denied all his life: Reed would have done it better.",
+  "s": [
+   "godfight:clash",
+   "godfight:fall",
+   "doom:kneel"
+  ]
+ },
+ {
+  "ch": "CHAPTER 10 · HERO, VILLAIN… OR KING?",
+  "t": "Afterward, his face finally healed, Doom tried to become a hero. In Infamous Iron Man, he wore Tony Stark's mantle. He fought to do good, even when the world refused to trust him.",
+  "s": [
+   "mirror:healed",
+   "ironman:fly",
+   "ironman:land"
+  ]
+ },
+ {
+  "t": "Later, he became Earth's Sorcerer Supreme.",
+  "s": [
+   "sorcerer:cast",
+   "sorcerer:circle"
+  ]
+ },
+ {
+  "t": "And in One World Under Doom, he declared himself Emperor of the entire Earth, promising to end war, hunger, and suffering, but only on his terms.",
+  "s": [
+   "earth:orbit",
+   "earth:flags",
+   "earth:speech",
+   "kingdom:crowd"
+  ]
+ },
+ {
+  "ch": "ON SCREEN",
+  "t": "On screen, Doom has been played by Julian McMahon in 2005's Fantastic Four and its sequel, and by Toby Kebbell in the 2015 reboot, also titled Fantastic Four.",
+  "s": [
+   "screen:2005",
+   "screen:2015"
+  ]
+ },
+ {
+  "t": "In the Marvel Cinematic Universe, Robert Downey Junior has been announced as Doom in Avengers: Doomsday. These film versions are separate from the comics.",
+  "s": [
+   "screen:mcu",
+   "screen:wall",
+   "screen:label"
+  ]
+ },
+ {
+  "ch": "THE LEGACY OF DOOM",
+  "t": "In 2009, IGN ranked Doctor Doom the fourth greatest comic book villain of all time.",
+  "s": [
+   "legacy:rank",
+   "comic:pages"
+  ]
+ },
+ {
+  "t": "Tyrant. Genius. Sorcerer. King.",
+  "s": [
+   "legacy:tyrant",
+   "legacy:genius",
+   "legacy:sorcerer",
+   "legacy:king"
+  ]
+ },
+ {
+  "t": "From Stan Lee and Jack Kirby's monarch in green, to the would-be emperor of the planet, Doom has changed again and again. But he has never stopped being Doom. Victor von Doom is the villain who believes he is the hero, and sometimes, he is right.",
+  "s": [
+   "throne:push",
+   "kingdom:crowd"
+  ]
+ },
+ {
+  "t": "He has stolen the power of gods and brought heroes to their knees.",
+  "s": [
+   "beyonder:power",
+   "godfight:clash"
+  ]
+ },
+ {
+  "t": "But everything he has done traces back to one boy, alone in the snow, who promised the universe it would never take anything from him again.",
+  "s": [
+   "grave:boy",
+   "blizzard:close",
+   "vow:wide",
+   "cosmos:push"
+  ]
+ },
+ {
+  "t": "Doom does not ask for your loyalty. He demands it.",
+  "s": [
+   "outro:eyes",
+   "outro:title"
+  ]
+ }
+]

@@ -3,3 +3,4 @@ dist/
 output/*
 !output/.gitkeep
 *.log
+stories/**/*.wav

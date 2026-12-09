@@ -55,6 +55,19 @@ function shirtTexture(color, detail, accent) {
     }
     case 'tie': g.fillRect(0, 0, 256, 26); g.beginPath(); g.moveTo(118, 26); g.lineTo(138, 26); g.lineTo(146, 190); g.lineTo(128, 215); g.lineTo(110, 190); g.fill(); break;
     case 'overalls': g.fillRect(40, 120, 176, 136); g.fillRect(50, 0, 26, 130); g.fillRect(180, 0, 26, 130); break;
+    case 'stripes': for (let y = 0; y < 256; y += 40) g.fillRect(0, y + 20, 256, 20); break;
+    case 'argyle': {
+      g.globalAlpha = 0.55;
+      for (let y = -64; y < 320; y += 64) for (let x = -64; x < 320; x += 64) { g.beginPath(); g.moveTo(x + 32, y); g.lineTo(x + 64, y + 32); g.lineTo(x + 32, y + 64); g.lineTo(x, y + 32); g.fill(); }
+      g.globalAlpha = 1; g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(96, 0); g.lineTo(128, 50); g.lineTo(160, 0); g.fill();
+      break;
+    }
+    case 'hoodie': g.fillRect(0, 0, 256, 30); g.fillRect(70, 150, 116, 70); g.fillStyle = '#ffffff'; g.fillRect(100, 30, 8, 70); g.fillRect(148, 30, 8, 70); break;
+    case 'apron': g.fillRect(48, 40, 160, 216); g.fillRect(60, 0, 18, 50); g.fillRect(178, 0, 18, 50); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(90, 150, 76, 50); break;
+    case 'tank': g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(0, 0, 256, 16); g.fillStyle = accent; g.font = 'bold 70px sans-serif'; g.textAlign = 'center'; g.fillText('GYM', 128, 150); break;
+    case 'suit': g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(90, 0); g.lineTo(128, 120); g.lineTo(166, 0); g.fill(); g.fillStyle = accent; g.beginPath(); g.moveTo(0, 30); g.lineTo(40, 0); g.lineTo(256, 200); g.lineTo(256, 250); g.fill(); g.fillStyle = '#ffd34a'; g.beginPath(); g.arc(150, 130, 16, 0, 7); g.fill(); break;
+    case 'dress': g.globalAlpha = 0.8; for (let y = 10; y < 256; y += 36) for (let x = (y / 36) % 2 ? 18 : 0; x < 256; x += 36) { g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } g.globalAlpha = 1; break;
+    case 'badge': g.fillStyle = '#ffffff'; g.fillRect(150, 50, 60, 60); g.fillStyle = accent; g.beginPath(); g.arc(180, 80, 18, 0, 7); g.fill(); break;
     case 'armor': g.fillStyle = '#c9d1da'; g.fillRect(20, 0, 216, 256); g.fillStyle = accent; g.fillRect(110, 20, 36, 200); g.fillRect(50, 90, 156, 30); break;
     default: break;
   }
@@ -69,11 +82,15 @@ export class BlockCharacter {
     this.kind = 'humanoid';
     const h = spec.height || 1;
     const S = STUD * h;
-    this.dims = { upperLeg: S * 1.0, lowerLeg: S * 1.0, torso: S * 2, upperArm: S * 1.0, lowerArm: S * 0.95, headR: S * 0.62 };
+    this.dims = { upperLeg: S * 1.0, lowerLeg: S * 1.0, torso: S * 2, upperArm: S * 1.0, lowerArm: S * 0.95, headR: S * 0.62 * (spec.headScale || 1) };
     const d = this.dims;
+    if (spec.stone) for (const k of ['skin', 'shirt', 'shirtAccent', 'pants', 'shoes', 'hair', 'belt', 'hatColor']) spec = { ...spec, [k]: spec.stone };
+    this.spec = spec;
     const skin = mat(spec.skin || '#f3c99a');
-    const shirt = new THREE.MeshStandardMaterial({ map: shirtTexture(spec.shirt || spec.accent, spec.shirtDetail, spec.shirtAccent || '#ffffff'), roughness: 0.7 });
-    const shirtPlain = mat(spec.shirt || spec.accent, { roughness: 0.7 });
+    const shirtTex = shirtTexture(spec.shirt || spec.accent, spec.shirtDetail, spec.shirtAccent || '#ffffff');
+    const shirt = new THREE.MeshStandardMaterial({ map: shirtTex, roughness: 0.7 });
+    // patterned outfits (stripes, argyle, dots) wrap all the way around
+    const shirtPlain = ['stripes', 'argyle', 'dress'].includes(spec.shirtDetail) ? new THREE.MeshStandardMaterial({ map: shirtTex, roughness: 0.7 }) : mat(spec.shirt || spec.accent, { roughness: 0.7 });
     const pants = mat(spec.pants || '#2e4a7d', { roughness: 0.75 });
     const shoes = mat(spec.shoes || '#2b2b2b', { roughness: 0.6 });
 
@@ -110,7 +127,7 @@ export class BlockCharacter {
     this.faceTex.colorSpace = THREE.SRGBColorSpace;
     this.faceTex.anisotropy = 8;
     // show only the face area of the (equirectangular) face canvas on the front side
-    const W = 2048, H = 1024, P = W / (Math.PI * 2), span = 0.62;
+    const W = 2048, H = 1024, P = W / (Math.PI * 2), span = spec.faceStyle === 'big' ? 0.5 : 0.62;
     this.faceTex.repeat.set((2 * span * P) / W, (2 * span * P) / H);
     this.faceTex.offset.set((W * 0.25 - span * P) / W, 1 - (H * 0.5 + span * P) / H);
     const faceMat = new THREE.MeshStandardMaterial({ map: this.faceTex, roughness: 0.55 });
@@ -119,6 +136,14 @@ export class BlockCharacter {
     this.head.add(headMesh);
     this.headMesh = headMesh;
     this.buildHair(spec, hs);
+    if (spec.beard) {
+      const bm = mat(spec.beard, { roughness: 0.9 });
+      for (let i = 0; i < 9; i++) {
+        const b = new THREE.Mesh(new THREE.IcosahedronGeometry(hs * (0.22 + (i % 3) * 0.04), 1), bm);
+        b.position.set(((i % 3) - 1) * hs * 0.32, -hs * 0.42 - Math.floor(i / 3) * hs * 0.2, hs * 0.42 - Math.floor(i / 3) * hs * 0.05);
+        b.castShadow = true; this.head.add(b);
+      }
+    }
 
     // arms
     this.arms = {};
@@ -127,13 +152,15 @@ export class BlockCharacter {
       const shoulder = new THREE.Group();
       shoulder.position.set(sx * S * 1.5, -S * 0.15, 0);
       this.chest.add(shoulder);
-      const upper = seg(S * 0.95, d.upperArm, S * 0.95, spec.sleeves === 'short' ? skin : shirtPlain);
+      const aw = spec.bulky ? 1.35 : 1;
+      if (spec.bulky) shoulder.position.x = sx * S * 1.68;
+      const upper = seg(S * 0.95 * aw, d.upperArm, S * 0.95 * aw, spec.sleeves === 'short' ? skin : shirtPlain);
       upper.position.y = -d.upperArm / 2 + S * 0.12;
       shoulder.add(upper);
       const elbow = new THREE.Group();
       elbow.position.y = -d.upperArm + S * 0.12;
       shoulder.add(elbow);
-      elbow.add(seg(S * 0.9, d.lowerArm, S * 0.9, spec.sleeves === 'long' ? shirtPlain : skin));
+      elbow.add(seg(S * 0.9 * aw, d.lowerArm, S * 0.9 * aw, spec.sleeves === 'long' ? shirtPlain : skin));
       const hand = new THREE.Group();
       hand.position.y = -d.lowerArm;
       elbow.add(hand);
@@ -159,6 +186,12 @@ export class BlockCharacter {
       knee.add(shoe);
       this.legs[side] = { hip, knee, sx };
     }
+    if (spec.skirt) {
+      const sk = new THREE.Mesh(new THREE.CylinderGeometry(S * 1.15, S * 1.6, d.upperLeg * 1.05, 4, 1), mat(spec.skirt, { roughness: 0.7, flatShading: true }));
+      sk.rotation.y = Math.PI / 4; sk.scale.z = 0.62; sk.position.y = -d.upperLeg * 0.45; sk.castShadow = true;
+      this.hips.add(sk);
+    }
+    if (spec.stone) this.root.traverse((o) => { if (o.material && !Array.isArray(o.material) && o.material.map && o !== this.headMesh) o.material = mat(spec.stone); });
     this.props = {};
     this.buildProps(S);
     this._faceKey = '';
@@ -208,6 +241,47 @@ export class BlockCharacter {
         }
         break;
       }
+      case 'curly': {
+        const rng = (i) => ((Math.sin(i * 91.7 + (spec.seed || 1)) * 43758.5) % 1 + 1) % 1;
+        const puffs = [];
+        for (let i = 0; i < 11; i++) puffs.push([(i % 4 - 1.5) * 0.3 + (rng(i) - 0.5) * 0.1, top + hs * 0.08 + (rng(i + 9) * 0.12) * hs, ((Math.floor(i / 4)) - 1) * 0.32 - 0.05]);
+        for (const sx of [-1, 1]) for (let j = 0; j < 3; j++) puffs.push([sx * 0.56, top - hs * (0.12 + j * 0.2), -0.25 + j * 0.05]);
+        for (let j = 0; j < 4; j++) puffs.push([(j - 1.5) * 0.3, top - hs * 0.25, -0.55]);
+        puffs.forEach(([x, y, z], i) => {
+          const r = hs * (0.21 + rng(i + 3) * 0.06);
+          const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), mat(i % 3 ? spec.hair : spec.hair2 || spec.hair, { roughness: 0.85 }));
+          m.position.set(x * hs, y, z * hs); m.castShadow = true; acc.add(m);
+        });
+        break;
+      }
+      case 'flattop':
+        acc.add(at(block(hs * 1.12, hs * 0.42, hs * 1.08, hair, 0.04), 0, top + hs * 0.12, -hs * 0.02));
+        acc.add(at(block(hs * 1.12, hs * 0.6, hs * 0.2, hair, 0.04), 0, top - hs * 0.25, -hs * 0.48));
+        for (const sx of [-1, 1]) acc.add(at(block(hs * 0.1, hs * 0.35, hs * 0.5, hair, 0.03), sx * hs * 0.55, top - hs * 0.1, -hs * 0.2));
+        break;
+      case 'bun':
+        acc.add(at(block(hs * 1.14, hs * 0.26, hs * 1.1, hair, 0.06), 0, top, -hs * 0.02));
+        acc.add(at(block(hs * 1.14, hs * 0.7, hs * 0.22, hair, 0.05), 0, top - hs * 0.3, -hs * 0.48));
+        acc.add(at(new THREE.Mesh(new THREE.SphereGeometry(hs * 0.28, 12, 10), hair), 0, top + hs * 0.3, -hs * 0.2));
+        break;
+      case 'chefHat': {
+        const white = mat('#ffffff', { roughness: 0.8 });
+        acc.add(at(block(hs * 1.14, hs * 0.22, hs * 1.1, hair, 0.05), 0, top - hs * 0.05, -hs * 0.05));
+        acc.add(at(block(hs * 1.0, hs * 0.3, hs * 1.0, white, 0.05), 0, top + hs * 0.12, 0));
+        for (let i = 0; i < 4; i++) acc.add(at(new THREE.Mesh(new THREE.SphereGeometry(hs * 0.3, 12, 10), white), (i % 2 - 0.5) * hs * 0.42, top + hs * 0.5, (Math.floor(i / 2) - 0.5) * hs * 0.4));
+        break;
+      }
+      case 'topHat': {
+        const blk = mat(spec.hatColor || '#22222a', { roughness: 0.5 });
+        acc.add(at(block(hs * 1.4, hs * 0.06, hs * 1.4, blk, 0.02), 0, top + hs * 0.03, 0));
+        acc.add(at(block(hs * 0.85, hs * 0.75, hs * 0.85, blk, 0.04), 0, top + hs * 0.42, 0));
+        acc.add(at(block(hs * 0.87, hs * 0.14, hs * 0.87, mat(spec.accent), 0.02), 0, top + hs * 0.14, 0));
+        for (const sx of [-1, 1]) acc.add(at(block(hs * 0.12, hs * 0.3, hs * 0.6, hair, 0.03), sx * hs * 0.56, top - hs * 0.2, -hs * 0.15));
+        break;
+      }
+      case 'baby':
+        acc.add(at(new THREE.Mesh(new THREE.ConeGeometry(hs * 0.08, hs * 0.3, 6), hair), 0, top + hs * 0.12, hs * 0.1));
+        break;
       case 'bald': break;
       default:
         acc.add(at(block(hs * 1.13, hs * 0.24, hs * 1.08, hair, 0.05), 0, top, -hs * 0.02));

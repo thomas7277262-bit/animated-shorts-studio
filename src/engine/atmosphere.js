@@ -7,6 +7,11 @@ export const LIGHTING = {
   sunset: { sky: ['#3d4c99', '#ff9a5a', '#ffc59a'], sun: '#ffaa66', sunI: 2.2, dir: [-12, 6, 4], hemi: ['#ffb38a', '#5a4a6a', 0.95], fog: ['#f2a27c', 35, 150], exposure: 1.05 },
   night: { sky: ['#050a1d', '#1a2850', '#1a2850'], sun: '#9db4ff', sunI: 0.9, dir: [6, 14, -6], hemi: ['#3a4a85', '#121225', 0.55], fog: ['#141c38', 25, 120], exposure: 1.15 },
   storm: { sky: ['#272c35', '#4e5764', '#59626e'], sun: '#c3cbdb', sunI: 0.9, dir: [5, 14, 6], hemi: ['#7c8696', '#2c3036', 0.85], fog: ['#535b67', 25, 190], exposure: 1.0 },
+  // warm late-afternoon light with a lavender sky (story-channel look)
+  golden: { sky: ['#7d8fe0', '#ffd9b0', '#ffe9cf'], sun: '#ffd09a', sunI: 2.7, dir: [-12, 9, 10], hemi: ['#c9c6ff', '#8a7a5a', 1.15], fog: ['#f2d6c6', 60, 240], exposure: 1.08 },
+  // saturated cartoon night: purple sky, still bright enough to read faces
+  purpleNight: { sky: ['#2a1d6b', '#5a3fa8', '#6b4fb8'], sun: '#b9a8ff', sunI: 1.5, dir: [8, 14, 9], hemi: ['#8a78ff', '#2a2350', 1.0], fog: ['#3e2f80', 50, 200], exposure: 1.15 },
+  windy: { sky: ['#3b3f7a', '#7a6aa8', '#8a7ab0'], sun: '#c9c0ff', sunI: 1.3, dir: [6, 14, 8], hemi: ['#8a86c0', '#2a2a44', 1.0], fog: ['#5a5480', 40, 180], exposure: 1.1 },
   dusk: { sky: ['#2a1f4f', '#c4527a', '#e88a6a'], sun: '#ff7a5c', sunI: 1.4, dir: [-10, 4, -2], hemi: ['#a36a9a', '#2a2040', 0.8], fog: ['#7a4a6a', 25, 140], exposure: 1.1 },
 };
 
@@ -37,7 +42,7 @@ export function applyLighting(player, env, preset) {
   }
   player.renderer.toneMappingExposure = player.baseExposure;
   // lit windows/lamps glow more at night
-  const glow = preset === 'night' || preset === 'storm' || preset === 'dusk';
+  const glow = ['night', 'storm', 'dusk', 'purpleNight', 'windy'].includes(preset);
   env.group.traverse((o) => {
     if (o.material && o.material.emissive && o.material.emissiveIntensity > 0 && !o.material.userData.baseEI) o.material.userData.baseEI = o.material.emissiveIntensity;
     if (o.material && o.material.userData.baseEI) o.material.emissiveIntensity = o.material.userData.baseEI * (glow ? 3 : 1);

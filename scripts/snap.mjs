@@ -15,8 +15,16 @@ fs.mkdirSync(out, { recursive: true });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const srv = http.createServer((q, r) => { const f = path.join(dist, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
 const port = srv.address().port;
-const W = 540, H = 960;
-const tl = buildTimeline(process.env.DEMO === 'stickman' ? DEMO_STORYBOARD : DEMO_GIANT, { width: W, height: H });
+const W = Number(process.env.W || 540), H = Number(process.env.H || 960);
+let sbIn = process.env.DEMO === 'stickman' ? DEMO_STORYBOARD : DEMO_GIANT, tlOpts = {};
+if (process.env.STORY) {
+  sbIn = (await import(path.resolve(process.env.STORY))).default;
+  if (process.env.NARRATION) {
+    const { narrationTimings } = await import('../render/narration.js');
+    Object.assign(tlOpts, { lineTimings: narrationTimings(sbIn, JSON.parse(fs.readFileSync(process.env.NARRATION, 'utf8'))), fixedSlots: true });
+  }
+}
+const tl = buildTimeline(sbIn, { width: W, height: H, ...tlOpts });
 console.log('duration', tl.duration.toFixed(2), 'scenes', tl.scenes.map((s) => s.start.toFixed(2)).join(' '));
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: W, height: H } });

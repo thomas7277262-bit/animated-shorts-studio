@@ -1,0 +1,1478 @@
+{
+ "audio": "narration.mp3",
+ "voice": "ElevenLabs \"Toby - Young & Friendly, Storytelling\", eleven_v4, take A, sped up 1.08x (atempo)",
+ "lines": [
+  {
+   "text": "In this town, every time you laugh, you float one inch off the ground.",
+   "start": 0.0,
+   "end": 3.96,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "w": "this",
+     "start": 0.18,
+     "end": 0.38
+    },
+    {
+     "w": "town,",
+     "start": 0.38,
+     "end": 0.68
+    },
+    {
+     "w": "every",
+     "start": 0.96,
+     "end": 1.22
+    },
+    {
+     "w": "time",
+     "start": 1.22,
+     "end": 1.4
+    },
+    {
+     "w": "you",
+     "start": 1.4,
+     "end": 1.58
+    },
+    {
+     "w": "laugh,",
+     "start": 1.58,
+     "end": 1.86
+    },
+    {
+     "w": "you",
+     "start": 2.24,
+     "end": 2.32
+    },
+    {
+     "w": "float",
+     "start": 2.32,
+     "end": 2.54
+    },
+    {
+     "w": "one",
+     "start": 2.54,
+     "end": 2.94
+    },
+    {
+     "w": "inch",
+     "start": 2.94,
+     "end": 3.24
+    },
+    {
+     "w": "off",
+     "start": 3.24,
+     "end": 3.46
+    },
+    {
+     "w": "the",
+     "start": 3.46,
+     "end": 3.62
+    },
+    {
+     "w": "ground.",
+     "start": 3.62,
+     "end": 3.96
+    }
+   ]
+  },
+  {
+   "text": "Ha. Ha. Ha.",
+   "start": 4.34,
+   "end": 6.12,
+   "words": [
+    {
+     "w": "Ha.",
+     "start": 4.34,
+     "end": 4.54
+    },
+    {
+     "w": "Ha.",
+     "start": 4.98,
+     "end": 5.3
+    },
+    {
+     "w": "Ha.",
+     "start": 5.54,
+     "end": 6.12
+    }
+   ]
+  },
+  {
+   "text": "Our mayor laughs at his own jokes. He hasn't touched the ground since 2019.",
+   "start": 6.42,
+   "end": 10.42,
+   "words": [
+    {
+     "w": "Our",
+     "start": 6.42,
+     "end": 6.58
+    },
+    {
+     "w": "mayor",
+     "start": 6.58,
+     "end": 6.88
+    },
+    {
+     "w": "laughs",
+     "start": 6.88,
+     "end": 7.28
+    },
+    {
+     "w": "at",
+     "start": 7.28,
+     "end": 7.5
+    },
+    {
+     "w": "his",
+     "start": 7.5,
+     "end": 7.6
+    },
+    {
+     "w": "own",
+     "start": 7.6,
+     "end": 7.82
+    },
+    {
+     "w": "jokes.",
+     "start": 7.82,
+     "end": 8.22
+    },
+    {
+     "w": "He",
+     "start": 8.6,
+     "end": 8.7
+    },
+    {
+     "w": "hasn't",
+     "start": 8.7,
+     "end": 8.98
+    },
+    {
+     "w": "touched",
+     "start": 8.98,
+     "end": 9.12
+    },
+    {
+     "w": "the",
+     "start": 9.12,
+     "end": 9.32
+    },
+    {
+     "w": "ground",
+     "start": 9.32,
+     "end": 9.58
+    },
+    {
+     "w": "since",
+     "start": 9.58,
+     "end": 9.8
+    },
+    {
+     "w": "2019.",
+     "start": 9.8,
+     "end": 10.42
+    }
+   ]
+  },
+  {
+   "text": "The baker laughs so much, she delivers bread through second-floor windows.",
+   "start": 11.08,
+   "end": 14.46,
+   "words": [
+    {
+     "w": "The",
+     "start": 11.08,
+     "end": 11.18
+    },
+    {
+     "w": "baker",
+     "start": 11.18,
+     "end": 11.5
+    },
+    {
+     "w": "laughs",
+     "start": 11.5,
+     "end": 11.78
+    },
+    {
+     "w": "so",
+     "start": 11.78,
+     "end": 12.02
+    },
+    {
+     "w": "much,",
+     "start": 12.02,
+     "end": 12.28
+    },
+    {
+     "w": "she",
+     "start": 12.46,
+     "end": 12.62
+    },
+    {
+     "w": "delivers",
+     "start": 12.62,
+     "end": 12.9
+    },
+    {
+     "w": "bread",
+     "start": 12.9,
+     "end": 13.28
+    },
+    {
+     "w": "through",
+     "start": 13.28,
+     "end": 13.48
+    },
+    {
+     "w": "second-floor",
+     "start": 13.48,
+     "end": 14.08
+    },
+    {
+     "w": "windows.",
+     "start": 14.08,
+     "end": 14.46
+    }
+   ]
+  },
+  {
+   "text": "The gym guy laughs while lifting, so he's chained to the bench.",
+   "start": 14.92,
+   "end": 18.06,
+   "words": [
+    {
+     "w": "The",
+     "start": 14.92,
+     "end": 15.02
+    },
+    {
+     "w": "gym",
+     "start": 15.02,
+     "end": 15.24
+    },
+    {
+     "w": "guy",
+     "start": 15.24,
+     "end": 15.48
+    },
+    {
+     "w": "laughs",
+     "start": 15.48,
+     "end": 15.8
+    },
+    {
+     "w": "while",
+     "start": 15.8,
+     "end": 16.02
+    },
+    {
+     "w": "lifting,",
+     "start": 16.02,
+     "end": 16.44
+    },
+    {
+     "w": "so",
+     "start": 16.62,
+     "end": 16.86
+    },
+    {
+     "w": "he's",
+     "start": 16.86,
+     "end": 17.26
+    },
+    {
+     "w": "chained",
+     "start": 17.26,
+     "end": 17.48
+    },
+    {
+     "w": "to",
+     "start": 17.48,
+     "end": 17.66
+    },
+    {
+     "w": "the",
+     "start": 17.66,
+     "end": 17.78
+    },
+    {
+     "w": "bench.",
+     "start": 17.78,
+     "end": 18.06
+    }
+   ]
+  },
+  {
+   "text": "Even the baby floats. His mom walks him like a balloon.",
+   "start": 18.4,
+   "end": 21.2,
+   "words": [
+    {
+     "w": "Even",
+     "start": 18.4,
+     "end": 18.58
+    },
+    {
+     "w": "the",
+     "start": 18.58,
+     "end": 18.76
+    },
+    {
+     "w": "baby",
+     "start": 18.76,
+     "end": 19.06
+    },
+    {
+     "w": "floats.",
+     "start": 19.06,
+     "end": 19.42
+    },
+    {
+     "w": "His",
+     "start": 19.82,
+     "end": 19.92
+    },
+    {
+     "w": "mom",
+     "start": 19.92,
+     "end": 20.14
+    },
+    {
+     "w": "walks",
+     "start": 20.14,
+     "end": 20.46
+    },
+    {
+     "w": "him",
+     "start": 20.46,
+     "end": 20.66
+    },
+    {
+     "w": "like",
+     "start": 20.66,
+     "end": 20.8
+    },
+    {
+     "w": "a",
+     "start": 20.8,
+     "end": 20.92
+    },
+    {
+     "w": "balloon.",
+     "start": 20.92,
+     "end": 21.2
+    }
+   ]
+  },
+  {
+   "text": "And me?",
+   "start": 21.68,
+   "end": 22.0,
+   "words": [
+    {
+     "w": "And",
+     "start": 21.68,
+     "end": 21.78
+    },
+    {
+     "w": "me?",
+     "start": 21.78,
+     "end": 22.0
+    }
+   ]
+  },
+  {
+   "text": "My name is Dex. I have never laughed. Not once.",
+   "start": 22.46,
+   "end": 25.6,
+   "words": [
+    {
+     "w": "My",
+     "start": 22.46,
+     "end": 22.58
+    },
+    {
+     "w": "name",
+     "start": 22.58,
+     "end": 22.72
+    },
+    {
+     "w": "is",
+     "start": 22.72,
+     "end": 22.96
+    },
+    {
+     "w": "Dex.",
+     "start": 22.96,
+     "end": 23.12
+    },
+    {
+     "w": "I",
+     "start": 23.6,
+     "end": 23.78
+    },
+    {
+     "w": "have",
+     "start": 23.78,
+     "end": 23.92
+    },
+    {
+     "w": "never",
+     "start": 23.92,
+     "end": 24.3
+    },
+    {
+     "w": "laughed.",
+     "start": 24.3,
+     "end": 24.66
+    },
+    {
+     "w": "Not",
+     "start": 25.08,
+     "end": 25.2
+    },
+    {
+     "w": "once.",
+     "start": 25.2,
+     "end": 25.6
+    }
+   ]
+  },
+  {
+   "text": "Eleven years. Zero inches.",
+   "start": 26.2,
+   "end": 27.88,
+   "words": [
+    {
+     "w": "Eleven",
+     "start": 26.2,
+     "end": 26.36
+    },
+    {
+     "w": "years.",
+     "start": 26.36,
+     "end": 26.82
+    },
+    {
+     "w": "Zero",
+     "start": 27.3,
+     "end": 27.52
+    },
+    {
+     "w": "inches.",
+     "start": 27.52,
+     "end": 27.88
+    }
+   ]
+  },
+  {
+   "text": "Everyone floats right over me. Nobody even sees me.",
+   "start": 27.88,
+   "end": 31.54,
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 27.88,
+     "end": 28.66
+    },
+    {
+     "w": "floats",
+     "start": 28.66,
+     "end": 29.1
+    },
+    {
+     "w": "right",
+     "start": 29.1,
+     "end": 29.46
+    },
+    {
+     "w": "over",
+     "start": 29.46,
+     "end": 29.76
+    },
+    {
+     "w": "me.",
+     "start": 29.76,
+     "end": 30.02
+    },
+    {
+     "w": "Nobody",
+     "start": 30.52,
+     "end": 30.52
+    },
+    {
+     "w": "even",
+     "start": 30.52,
+     "end": 30.82
+    },
+    {
+     "w": "sees",
+     "start": 30.82,
+     "end": 31.12
+    },
+    {
+     "w": "me.",
+     "start": 31.12,
+     "end": 31.54
+    }
+   ]
+  },
+  {
+   "text": "So I made a plan.",
+   "start": 31.92,
+   "end": 32.8,
+   "words": [
+    {
+     "w": "So",
+     "start": 31.92,
+     "end": 31.92
+    },
+    {
+     "w": "I",
+     "start": 32.18,
+     "end": 32.28
+    },
+    {
+     "w": "made",
+     "start": 32.28,
+     "end": 32.42
+    },
+    {
+     "w": "a",
+     "start": 32.42,
+     "end": 32.54
+    },
+    {
+     "w": "plan.",
+     "start": 32.54,
+     "end": 32.8
+    }
+   ]
+  },
+  {
+   "text": "Plan one: Grandpa's tickle machine.",
+   "start": 33.36,
+   "end": 35.18,
+   "words": [
+    {
+     "w": "Plan",
+     "start": 33.36,
+     "end": 33.36
+    },
+    {
+     "w": "one:",
+     "start": 33.36,
+     "end": 33.66
+    },
+    {
+     "w": "Grandpa's",
+     "start": 34.2,
+     "end": 34.54
+    },
+    {
+     "w": "tickle",
+     "start": 34.54,
+     "end": 34.84
+    },
+    {
+     "w": "machine.",
+     "start": 34.84,
+     "end": 35.18
+    }
+   ]
+  },
+  {
+   "text": "Zero inches. Grandpa floated away.",
+   "start": 35.68,
+   "end": 37.7,
+   "words": [
+    {
+     "w": "Zero",
+     "start": 35.68,
+     "end": 35.86
+    },
+    {
+     "w": "inches.",
+     "start": 35.86,
+     "end": 36.16
+    },
+    {
+     "w": "Grandpa",
+     "start": 36.72,
+     "end": 37.02
+    },
+    {
+     "w": "floated",
+     "start": 37.02,
+     "end": 37.34
+    },
+    {
+     "w": "away.",
+     "start": 37.34,
+     "end": 37.7
+    }
+   ]
+  },
+  {
+   "text": "Plan two: one hundred funny videos in a row.",
+   "start": 38.12,
+   "end": 40.7,
+   "words": [
+    {
+     "w": "Plan",
+     "start": 38.12,
+     "end": 38.26
+    },
+    {
+     "w": "two:",
+     "start": 38.26,
+     "end": 38.58
+    },
+    {
+     "w": "one",
+     "start": 38.96,
+     "end": 39.02
+    },
+    {
+     "w": "hundred",
+     "start": 39.02,
+     "end": 39.44
+    },
+    {
+     "w": "funny",
+     "start": 39.44,
+     "end": 39.84
+    },
+    {
+     "w": "videos",
+     "start": 39.84,
+     "end": 40.2
+    },
+    {
+     "w": "in",
+     "start": 40.2,
+     "end": 40.4
+    },
+    {
+     "w": "a",
+     "start": 40.4,
+     "end": 40.5
+    },
+    {
+     "w": "row.",
+     "start": 40.5,
+     "end": 40.7
+    }
+   ]
+  },
+  {
+   "text": "Mom laughed so hard, she floated out the window.",
+   "start": 41.06,
+   "end": 43.38,
+   "words": [
+    {
+     "w": "Mom",
+     "start": 41.06,
+     "end": 41.22
+    },
+    {
+     "w": "laughed",
+     "start": 41.22,
+     "end": 41.46
+    },
+    {
+     "w": "so",
+     "start": 41.46,
+     "end": 41.86
+    },
+    {
+     "w": "hard,",
+     "start": 41.86,
+     "end": 42.18
+    },
+    {
+     "w": "she",
+     "start": 42.32,
+     "end": 42.46
+    },
+    {
+     "w": "floated",
+     "start": 42.46,
+     "end": 42.74
+    },
+    {
+     "w": "out",
+     "start": 42.74,
+     "end": 42.94
+    },
+    {
+     "w": "the",
+     "start": 42.94,
+     "end": 43.1
+    },
+    {
+     "w": "window.",
+     "start": 43.1,
+     "end": 43.38
+    }
+   ]
+  },
+  {
+   "text": "I just got a headache.",
+   "start": 43.76,
+   "end": 44.68,
+   "words": [
+    {
+     "w": "I",
+     "start": 43.76,
+     "end": 43.92
+    },
+    {
+     "w": "just",
+     "start": 43.92,
+     "end": 44.08
+    },
+    {
+     "w": "got",
+     "start": 44.08,
+     "end": 44.24
+    },
+    {
+     "w": "a",
+     "start": 44.24,
+     "end": 44.36
+    },
+    {
+     "w": "headache.",
+     "start": 44.36,
+     "end": 44.68
+    }
+   ]
+  },
+  {
+   "text": "Then came the Laugh Festival, the biggest party of the year.",
+   "start": 45.22,
+   "end": 48.2,
+   "words": [
+    {
+     "w": "Then",
+     "start": 45.22,
+     "end": 45.4
+    },
+    {
+     "w": "came",
+     "start": 45.4,
+     "end": 45.66
+    },
+    {
+     "w": "the",
+     "start": 45.66,
+     "end": 45.88
+    },
+    {
+     "w": "Laugh",
+     "start": 45.88,
+     "end": 46.1
+    },
+    {
+     "w": "Festival,",
+     "start": 46.1,
+     "end": 46.54
+    },
+    {
+     "w": "the",
+     "start": 46.82,
+     "end": 46.92
+    },
+    {
+     "w": "biggest",
+     "start": 46.92,
+     "end": 47.32
+    },
+    {
+     "w": "party",
+     "start": 47.32,
+     "end": 47.66
+    },
+    {
+     "w": "of",
+     "start": 47.66,
+     "end": 47.86
+    },
+    {
+     "w": "the",
+     "start": 47.86,
+     "end": 48.0
+    },
+    {
+     "w": "year.",
+     "start": 48.0,
+     "end": 48.2
+    }
+   ]
+  },
+  {
+   "text": "The whole town was up in the air.",
+   "start": 48.44,
+   "end": 49.94,
+   "words": [
+    {
+     "w": "The",
+     "start": 48.44,
+     "end": 48.56
+    },
+    {
+     "w": "whole",
+     "start": 48.56,
+     "end": 48.84
+    },
+    {
+     "w": "town",
+     "start": 48.84,
+     "end": 49.18
+    },
+    {
+     "w": "was",
+     "start": 49.18,
+     "end": 49.38
+    },
+    {
+     "w": "up",
+     "start": 49.38,
+     "end": 49.52
+    },
+    {
+     "w": "in",
+     "start": 49.52,
+     "end": 49.64
+    },
+    {
+     "w": "the",
+     "start": 49.64,
+     "end": 49.76
+    },
+    {
+     "w": "air.",
+     "start": 49.76,
+     "end": 49.94
+    }
+   ]
+  },
+  {
+   "text": "That's when the wind started.",
+   "start": 50.22,
+   "end": 51.4,
+   "words": [
+    {
+     "w": "That's",
+     "start": 50.22,
+     "end": 50.54
+    },
+    {
+     "w": "when",
+     "start": 50.54,
+     "end": 50.66
+    },
+    {
+     "w": "the",
+     "start": 50.66,
+     "end": 50.8
+    },
+    {
+     "w": "wind",
+     "start": 50.8,
+     "end": 50.98
+    },
+    {
+     "w": "started.",
+     "start": 50.98,
+     "end": 51.4
+    }
+   ]
+  },
+  {
+   "text": "Everyone started blowing toward the ocean.",
+   "start": 51.74,
+   "end": 53.4,
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 51.74,
+     "end": 52.0
+    },
+    {
+     "w": "started",
+     "start": 52.0,
+     "end": 52.32
+    },
+    {
+     "w": "blowing",
+     "start": 52.32,
+     "end": 52.64
+    },
+    {
+     "w": "toward",
+     "start": 52.64,
+     "end": 52.9
+    },
+    {
+     "w": "the",
+     "start": 52.9,
+     "end": 53.08
+    },
+    {
+     "w": "ocean.",
+     "start": 53.08,
+     "end": 53.4
+    }
+   ]
+  },
+  {
+   "text": "And nobody could stop laughing.",
+   "start": 53.72,
+   "end": 55.26,
+   "words": [
+    {
+     "w": "And",
+     "start": 53.72,
+     "end": 53.86
+    },
+    {
+     "w": "nobody",
+     "start": 53.86,
+     "end": 54.22
+    },
+    {
+     "w": "could",
+     "start": 54.22,
+     "end": 54.58
+    },
+    {
+     "w": "stop",
+     "start": 54.58,
+     "end": 54.82
+    },
+    {
+     "w": "laughing.",
+     "start": 54.82,
+     "end": 55.26
+    }
+   ]
+  },
+  {
+   "text": "Nobody, except the only kid still standing on the ground.",
+   "start": 55.26,
+   "end": 58.74,
+   "words": [
+    {
+     "w": "Nobody,",
+     "start": 55.26,
+     "end": 55.8
+    },
+    {
+     "w": "except",
+     "start": 56.42,
+     "end": 56.56
+    },
+    {
+     "w": "the",
+     "start": 56.56,
+     "end": 56.78
+    },
+    {
+     "w": "only",
+     "start": 56.78,
+     "end": 57.06
+    },
+    {
+     "w": "kid",
+     "start": 57.06,
+     "end": 57.42
+    },
+    {
+     "w": "still",
+     "start": 57.42,
+     "end": 57.82
+    },
+    {
+     "w": "standing",
+     "start": 57.82,
+     "end": 58.16
+    },
+    {
+     "w": "on",
+     "start": 58.16,
+     "end": 58.36
+    },
+    {
+     "w": "the",
+     "start": 58.36,
+     "end": 58.48
+    },
+    {
+     "w": "ground.",
+     "start": 58.48,
+     "end": 58.74
+    }
+   ]
+  },
+  {
+   "text": "I grabbed the mayor's shoe.",
+   "start": 59.12,
+   "end": 60.12,
+   "words": [
+    {
+     "w": "I",
+     "start": 59.12,
+     "end": 59.18
+    },
+    {
+     "w": "grabbed",
+     "start": 59.18,
+     "end": 59.44
+    },
+    {
+     "w": "the",
+     "start": 59.44,
+     "end": 59.66
+    },
+    {
+     "w": "mayor's",
+     "start": 59.66,
+     "end": 59.92
+    },
+    {
+     "w": "shoe.",
+     "start": 59.92,
+     "end": 60.12
+    }
+   ]
+  },
+  {
+   "text": "The baker grabbed the mayor. The gym guy grabbed the baker.",
+   "start": 60.34,
+   "end": 63.02,
+   "words": [
+    {
+     "w": "The",
+     "start": 60.34,
+     "end": 60.48
+    },
+    {
+     "w": "baker",
+     "start": 60.48,
+     "end": 60.72
+    },
+    {
+     "w": "grabbed",
+     "start": 60.72,
+     "end": 61.06
+    },
+    {
+     "w": "the",
+     "start": 61.06,
+     "end": 61.22
+    },
+    {
+     "w": "mayor.",
+     "start": 61.22,
+     "end": 61.5
+    },
+    {
+     "w": "The",
+     "start": 61.74,
+     "end": 61.82
+    },
+    {
+     "w": "gym",
+     "start": 61.82,
+     "end": 62.04
+    },
+    {
+     "w": "guy",
+     "start": 62.04,
+     "end": 62.28
+    },
+    {
+     "w": "grabbed",
+     "start": 62.28,
+     "end": 62.52
+    },
+    {
+     "w": "the",
+     "start": 62.52,
+     "end": 62.7
+    },
+    {
+     "w": "baker.",
+     "start": 62.7,
+     "end": 63.02
+    }
+   ]
+  },
+  {
+   "text": "And I pulled the whole town back down.",
+   "start": 63.28,
+   "end": 65.48,
+   "words": [
+    {
+     "w": "And",
+     "start": 63.28,
+     "end": 63.38
+    },
+    {
+     "w": "I",
+     "start": 63.38,
+     "end": 63.7
+    },
+    {
+     "w": "pulled",
+     "start": 63.7,
+     "end": 63.96
+    },
+    {
+     "w": "the",
+     "start": 63.96,
+     "end": 64.14
+    },
+    {
+     "w": "whole",
+     "start": 64.14,
+     "end": 64.46
+    },
+    {
+     "w": "town",
+     "start": 64.46,
+     "end": 64.78
+    },
+    {
+     "w": "back",
+     "start": 64.78,
+     "end": 65.08
+    },
+    {
+     "w": "down.",
+     "start": 65.08,
+     "end": 65.48
+    }
+   ]
+  },
+  {
+   "text": "Next day, they built me a statue. A really heavy one.",
+   "start": 65.8,
+   "end": 68.82,
+   "words": [
+    {
+     "w": "Next",
+     "start": 65.8,
+     "end": 66.0
+    },
+    {
+     "w": "day,",
+     "start": 66.0,
+     "end": 66.28
+    },
+    {
+     "w": "they",
+     "start": 66.48,
+     "end": 66.62
+    },
+    {
+     "w": "built",
+     "start": 66.62,
+     "end": 66.78
+    },
+    {
+     "w": "me",
+     "start": 66.78,
+     "end": 66.92
+    },
+    {
+     "w": "a",
+     "start": 66.92,
+     "end": 67.0
+    },
+    {
+     "w": "statue.",
+     "start": 67.0,
+     "end": 67.42
+    },
+    {
+     "w": "A",
+     "start": 67.72,
+     "end": 67.84
+    },
+    {
+     "w": "really",
+     "start": 67.84,
+     "end": 68.22
+    },
+    {
+     "w": "heavy",
+     "start": 68.22,
+     "end": 68.52
+    },
+    {
+     "w": "one.",
+     "start": 68.52,
+     "end": 68.82
+    }
+   ]
+  },
+  {
+   "text": "Then at my party, the mayor slipped on my cake...",
+   "start": 69.1,
+   "end": 71.58,
+   "words": [
+    {
+     "w": "Then",
+     "start": 69.1,
+     "end": 69.36
+    },
+    {
+     "w": "at",
+     "start": 69.4,
+     "end": 69.54
+    },
+    {
+     "w": "my",
+     "start": 69.54,
+     "end": 69.68
+    },
+    {
+     "w": "party,",
+     "start": 69.68,
+     "end": 70.0
+    },
+    {
+     "w": "the",
+     "start": 70.24,
+     "end": 70.36
+    },
+    {
+     "w": "mayor",
+     "start": 70.36,
+     "end": 70.58
+    },
+    {
+     "w": "slipped",
+     "start": 70.58,
+     "end": 70.92
+    },
+    {
+     "w": "on",
+     "start": 70.92,
+     "end": 71.1
+    },
+    {
+     "w": "my",
+     "start": 71.1,
+     "end": 71.26
+    },
+    {
+     "w": "cake...",
+     "start": 71.26,
+     "end": 71.58
+    }
+   ]
+  },
+  {
+   "text": "and landed face-first in the punch bowl.",
+   "start": 72.18,
+   "end": 74.48,
+   "words": [
+    {
+     "w": "and",
+     "start": 72.18,
+     "end": 72.66
+    },
+    {
+     "w": "landed",
+     "start": 72.66,
+     "end": 72.94
+    },
+    {
+     "w": "face-first",
+     "start": 72.94,
+     "end": 73.64
+    },
+    {
+     "w": "in",
+     "start": 73.64,
+     "end": 73.88
+    },
+    {
+     "w": "the",
+     "start": 73.88,
+     "end": 74.0
+    },
+    {
+     "w": "punch",
+     "start": 74.0,
+     "end": 74.24
+    },
+    {
+     "w": "bowl.",
+     "start": 74.24,
+     "end": 74.48
+    }
+   ]
+  },
+  {
+   "text": "And for the first time in my life, I laughed.",
+   "start": 74.78,
+   "end": 76.94,
+   "words": [
+    {
+     "w": "And",
+     "start": 74.78,
+     "end": 74.88
+    },
+    {
+     "w": "for",
+     "start": 74.88,
+     "end": 75.0
+    },
+    {
+     "w": "the",
+     "start": 75.0,
+     "end": 75.1
+    },
+    {
+     "w": "first",
+     "start": 75.1,
+     "end": 75.38
+    },
+    {
+     "w": "time",
+     "start": 75.38,
+     "end": 75.64
+    },
+    {
+     "w": "in",
+     "start": 75.64,
+     "end": 75.76
+    },
+    {
+     "w": "my",
+     "start": 75.76,
+     "end": 75.9
+    },
+    {
+     "w": "life,",
+     "start": 75.9,
+     "end": 76.2
+    },
+    {
+     "w": "I",
+     "start": 76.48,
+     "end": 76.66
+    },
+    {
+     "w": "laughed.",
+     "start": 76.66,
+     "end": 76.94
+    }
+   ]
+  },
+  {
+   "text": "One inch. Ten inches. Rooftop.",
+   "start": 77.52,
+   "end": 79.68,
+   "words": [
+    {
+     "w": "One",
+     "start": 77.52,
+     "end": 77.62
+    },
+    {
+     "w": "inch.",
+     "start": 77.62,
+     "end": 77.88
+    },
+    {
+     "w": "Ten",
+     "start": 78.4,
+     "end": 78.42
+    },
+    {
+     "w": "inches.",
+     "start": 78.42,
+     "end": 78.82
+    },
+    {
+     "w": "Rooftop.",
+     "start": 79.26,
+     "end": 79.68
+    }
+   ]
+  },
+  {
+   "text": "And nobody was left on the ground to grab my shoe.",
+   "start": 80.04,
+   "end": 82.3,
+   "words": [
+    {
+     "w": "And",
+     "start": 80.04,
+     "end": 80.18
+    },
+    {
+     "w": "nobody",
+     "start": 80.18,
+     "end": 80.48
+    },
+    {
+     "w": "was",
+     "start": 80.48,
+     "end": 80.72
+    },
+    {
+     "w": "left",
+     "start": 80.72,
+     "end": 80.9
+    },
+    {
+     "w": "on",
+     "start": 80.9,
+     "end": 81.1
+    },
+    {
+     "w": "the",
+     "start": 81.1,
+     "end": 81.2
+    },
+    {
+     "w": "ground",
+     "start": 81.2,
+     "end": 81.44
+    },
+    {
+     "w": "to",
+     "start": 81.44,
+     "end": 81.66
+    },
+    {
+     "w": "grab",
+     "start": 81.66,
+     "end": 81.86
+    },
+    {
+     "w": "my",
+     "start": 81.86,
+     "end": 82.06
+    },
+    {
+     "w": "shoe.",
+     "start": 82.06,
+     "end": 82.3
+    }
+   ]
+  }
+ ]
+}

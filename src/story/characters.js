@@ -125,3 +125,64 @@ export const CREATURE_LIBRARY = {
 };
 
 Object.assign(CHARACTER_LIBRARY, BLOCKY_CHARACTERS, CREATURE_LIBRARY);
+
+// ---------------------------------------------------------------------------
+// "In this town" cast (original designs): big cube heads with large cartoon
+// faces, one loud signature trait each.
+const BIG = { style: 'blocky', faceStyle: 'big', headScale: 1.38 };
+export const TOWN_CHARACTERS = {
+  dex: {
+    ...BIG, id: 'dex', name: 'Dex', role: 'hero', height: 1.0,
+    skin: '#f1c49c', shirt: '#7b4fd6', shirtDetail: 'hoodie', shirtAccent: '#6a3fc2', sleeves: 'long', pants: '#2c3e66', shoes: '#ffffff',
+    hair: '#1e1a1a', hairStyle: 'flattop', accent: '#7b4fd6', eyeStyle: 'sleepy', brows: 'thick', browRaise: true, freckles: false,
+    personality: 'deadpan, has never laughed',
+  },
+  mayorT: {
+    ...BIG, id: 'mayorT', name: 'The Mayor', role: 'mayor', height: 1.08,
+    skin: '#f6cfae', shirt: '#2a2a36', shirtDetail: 'suit', shirtAccent: '#d62f3a', sleeves: 'long', pants: '#2a2a36', shoes: '#111111',
+    hair: '#cfcfcf', hairStyle: 'topHat', hatColor: '#22222a', accent: '#d62f3a', eyeStyle: 'round', brows: 'bushy', browColor: '#9a9a9a', cheeks: true,
+    mustache: '#d8d8d8', mustacheSize: 1.5, personality: 'laughs at his own jokes',
+  },
+  baker: {
+    ...BIG, id: 'baker', name: 'The Baker', role: 'baker', height: 0.98,
+    skin: '#e7b48e', shirt: '#ffffff', shirtDetail: 'apron', shirtAccent: '#ff7aa8', pants: '#ffffff', skirt: '#ff7aa8', shoes: '#c2185b',
+    hair: '#6b3a1e', hairStyle: 'chefHat', accent: '#ff7aa8', eyeStyle: 'lashes', brows: 'thin', cheeks: true,
+    personality: 'laughs at everything',
+  },
+  gym: {
+    ...BIG, id: 'gym', name: 'The Gym Guy', role: 'gym', height: 1.1, bulky: true,
+    skin: '#c98b5e', shirt: '#e53935', shirtDetail: 'tank', shirtAccent: '#ffffff', sleeves: 'short', pants: '#222831', shoes: '#ff9800',
+    hair: '#f2c94c', hairStyle: 'flattop', accent: '#e53935', eyeStyle: 'determined', brows: 'thick',
+    mustache: '#8a5a2b', personality: 'laughs while lifting',
+  },
+  baby: {
+    ...BIG, id: 'baby', name: 'Baby', role: 'baby', height: 0.55, headScale: 1.7,
+    skin: '#f6d2b5', shirt: '#9fd8ff', shirtDetail: 'badge', shirtAccent: '#ffd93d', pants: '#ffffff', shoes: '#ffffff',
+    hair: '#d9a066', hairStyle: 'baby', accent: '#9fd8ff', eyeStyle: 'round', brows: 'thin', cheeks: true,
+    personality: 'giggles nonstop',
+  },
+  mom: {
+    ...BIG, id: 'mom', name: 'Mom', role: 'mom', height: 0.98,
+    skin: '#f1c49c', shirt: '#3fb38a', shirtDetail: 'dress', shirtAccent: '#ffffff', pants: '#f1c49c', skirt: '#3fb38a', shoes: '#ffffff',
+    hair: '#4a2a16', hairStyle: 'bun', accent: '#3fb38a', eyeStyle: 'lashes', brows: 'thin', cheeks: true,
+    personality: 'easily amused',
+  },
+  grandpa: {
+    ...BIG, id: 'grandpa', name: 'Grandpa', role: 'grandpa', height: 0.95,
+    skin: '#f2c8a6', shirt: '#4f8a4a', shirtDetail: 'argyle', shirtAccent: '#2f5e2b', sleeves: 'long', pants: '#c8b48a', shoes: '#5a3a22',
+    hair: '#ffffff', hairStyle: 'bald', accent: '#4f8a4a', eyeStyle: 'round', brows: 'bushy', browColor: '#e0e0e0', glasses: '#333333',
+    beard: '#f4f4f4', personality: 'inventor',
+  },
+  ava: {
+    ...BIG, id: 'ava', name: 'Ava', role: 'kid', height: 0.9,
+    skin: '#a86d47', shirt: '#22b5b0', shirtDetail: 'stripes', shirtAccent: '#ffffff', pants: '#3a3f73', shoes: '#ff5c8a',
+    hair: '#1b120c', hairStyle: 'bun', accent: '#22b5b0', eyeStyle: 'lashes', brows: 'normal', cheeks: true,
+  },
+  milo: {
+    ...BIG, id: 'milo', name: 'Milo', role: 'kid', height: 0.88,
+    skin: '#f3cfa8', shirt: '#ffb300', shirtDetail: 'star', shirtAccent: '#ffffff', pants: '#1f6fb2', shoes: '#ffffff',
+    hairStyle: 'cap', hatColor: '#1f6fb2', accent: '#ffb300', eyeStyle: 'round', brows: 'normal', freckles: true,
+  },
+};
+TOWN_CHARACTERS.statue = { ...TOWN_CHARACTERS.dex, id: 'statue', name: 'Statue', stone: '#aeb4bd', height: 1.6 };
+Object.assign(CHARACTER_LIBRARY, TOWN_CHARACTERS);

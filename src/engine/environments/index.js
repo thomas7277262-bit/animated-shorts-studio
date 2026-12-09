@@ -3,6 +3,7 @@ import { Rng } from '../rng.js';
 import {
   mat, mesh, box, sky, ground, tree, rock, bush, cloud, mountains, house, fence, flag, lamp,
 } from './common.js';
+import { suburb, livingRoom } from './suburb.js';
 
 // Every environment returns:
 //   group  – the THREE.Group with all scenery
@@ -383,11 +384,12 @@ function factory(seed) {
   return { group: g, light: { sun: '#fff0dc', sunI: 2.2, hemiSky: '#d6dde6', hemiGround: '#55595e', hemiI: 1.2, dir: [9, 14, 7] }, fog: ['#cfc9bf', 30, 150] };
 }
 
-export const ENVIRONMENTS = { castle, village, battlefield, school, house: houseInterior, city, forest, mountains: mountainPass, factory };
+export const ENVIRONMENTS = { castle, village, battlefield, school, house: houseInterior, city, forest, mountains: mountainPass, factory, suburb, room: livingRoom };
 export const ENVIRONMENT_LABELS = {
   castle: 'Medieval castle', village: 'Medieval village', battlefield: 'Battlefield',
   school: 'School', house: 'House (living room)', city: 'Modern city',
   forest: 'Forest', mountains: 'Mountain pass', factory: 'Factory',
+  suburb: 'Suburb street', room: 'Living room',
 };
 
 export function buildEnvironment(name, seed = 7, opts = {}) {

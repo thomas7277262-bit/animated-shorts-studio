@@ -143,16 +143,18 @@ export class StoryPlayer {
   /** Position (x,z) of a character at time t inside scene s. */
   positionAt(s, id, t) {
     const entry = this.castEntry(s, id);
-    let x = entry?.start?.[0] ?? 0, z = entry?.start?.[1] ?? 0;
+    let x = entry?.start?.[0] ?? 0, z = entry?.start?.[1] ?? 0, y = entry?.start?.[2] ?? 0;
     for (const seg of this.segments(s, id)) {
       if (!seg.move) continue;
       if (t <= seg.t0) break;
       const u = seg.move.ease === 'linear' ? clamp((t - seg.t0) / (seg.t1 - seg.t0), 0, 1) : easeInOut((t - seg.t0) / (seg.t1 - seg.t0));
-      const [tx, tz] = seg.move.to;
-      if (t >= seg.t1) { x = tx; z = tz; continue; }
-      return { x: x + (tx - x) * u, z: z + (tz - z) * u, moving: true, dir: Math.atan2(tx - x, tz - z) };
+      const [tx, tz, ty = y] = seg.move.to;
+      if (t >= seg.t1) { x = tx; z = tz; y = ty; continue; }
+      // a pure vertical move (float up / pulled down) is not walking
+      const horiz = Math.hypot(tx - x, tz - z) > 0.05;
+      return { x: x + (tx - x) * u, z: z + (tz - z) * u, y: y + (ty - y) * u, moving: horiz, dir: horiz ? Math.atan2(tx - x, tz - z) : undefined };
     }
-    return { x, z, moving: false };
+    return { x, z, y, moving: false };
   }
 
   segFacing(s, id, i, t, pos) {
@@ -161,15 +163,15 @@ export class StoryPlayer {
     const entry = this.castEntry(s, id);
     const def = (entry?.face ?? 0) * DEG;
     if (!seg) return def;
-    if (seg.move && t >= seg.t0 && t < seg.t1) {
+    if (seg.move && t >= seg.t0 && t < seg.t1 && seg.face == null) {
       const [tx, tz] = seg.move.to;
       const p = pos || this.positionAt(s, id, t);
-      return Math.atan2(tx - p.x, tz - p.z);
+      if (Math.hypot(tx - p.x, tz - p.z) > 0.05) return Math.atan2(tx - p.x, tz - p.z);
     }
     const f = seg.face;
     if (f === undefined || f === null) {
       // keep facing of the previous move, else default
-      if (seg.move) { const p0 = this.positionAt(s, id, seg.t0); return Math.atan2(seg.move.to[0] - p0.x, seg.move.to[1] - p0.z); }
+      if (seg.move) { const p0 = this.positionAt(s, id, seg.t0); if (Math.hypot(seg.move.to[0] - p0.x, seg.move.to[1] - p0.z) > 0.05) return Math.atan2(seg.move.to[0] - p0.x, seg.move.to[1] - p0.z); }
       return i > 0 ? this.segFacing(s, id, i - 1, seg.t0) : def;
     }
     if (typeof f === 'number') return f * DEG;
@@ -204,7 +206,7 @@ export class StoryPlayer {
       pose = this.act(id, 'idle', t - s.start, 0, {});
     } else {
       const seg = segs[idx];
-      const action = seg.move && t < seg.t1 ? (seg.action === 'run' || seg.action === 'sneak' ? seg.action : 'walk') : seg.action;
+      const action = seg.move && t < seg.t1 && pos.moving && ['walk', 'run', 'sneak', 'idle'].includes(seg.action) ? (seg.action === 'run' || seg.action === 'sneak' ? seg.action : 'walk') : seg.action;
       pose = this.act(id, action, t - seg.t0, seg.t1 - seg.t0, seg.params || {});
       // after a move finishes, fall back to idle-ish action if the segment action was walk
       if (seg.move && t >= seg.t1 && (seg.action === 'walk' || seg.action === 'run')) pose = this.act(id, 'idle', t, 0, {});
@@ -259,7 +261,7 @@ export class StoryPlayer {
     const p = this.positionAt(s, ev.at, ev.t);
     const c = this.characters[ev.at];
     const h = ev.height === 'head' ? c.height - c.dims.headR : ev.height === 'hand' ? (c.kind === 'creature' ? c.height * 0.5 : 1.4) : ev.height ?? 0.1;
-    const v = [p.x + (ev.dx || 0), h, p.z + (ev.dz || 0) + 0.2];
+    const v = [p.x + (ev.dx || 0), h + (p.y || 0) + (ev.dy || 0), p.z + (ev.dz || 0) + 0.2];
     this._fxPosCache.set(key, v);
     return v;
   }
@@ -279,13 +281,17 @@ export class StoryPlayer {
       c.root.visible = castIds.has(id);
       if (!c.root.visible) continue;
       const st = this.evalCharacter(s, id, t);
-      c.root.position.set(st.pos.x, 0, st.pos.z);
+      const fy = st.pos.y || 0;
+      const bob = fy > 0.05 ? Math.sin(t * 2.2 + hashString(id) % 7) * Math.min(0.12, fy * 0.1) : 0;
+      c.root.position.set(st.pos.x, fy + bob, st.pos.z);
       c.root.rotation.y = st.facing;
+      c.root.rotation.z = fy > 0.05 ? Math.sin(t * 1.7 + hashString(id) % 5) * 0.06 : 0;
       c.applyPose(st.pose, t);
       c.setFace(st.face);
       c.setProp(st.prop);
     }
     this.scene.updateMatrixWorld(true);
+    this.updateTethers(s, t);
 
     // camera
     const shot = (s.shots || []).find((sh) => t >= sh.t0 && t < sh.t1) || (s.shots || [])[s.shots.length - 1] || { type: 'wide', t0: s.start, t1: s.end };
@@ -320,7 +326,7 @@ export class StoryPlayer {
     // draw
     this.renderer.clear();
     if (this.composer) {
-      this.bloomPass.strength = s.lighting === 'night' || s.lighting === 'storm' || s.lighting === 'dusk' ? 0.75 : 0.35;
+      this.bloomPass.strength = ['night', 'storm', 'dusk'].includes(s.lighting) ? 0.6 : ['purpleNight', 'windy'].includes(s.lighting) ? 0.38 : 0.22;
       this.composer.render();
     } else this.renderer.render(this.scene, this.camera);
     const tr = this.transitionAt(t);
@@ -328,6 +334,40 @@ export class StoryPlayer {
       this.renderer.clearDepth();
       this.renderer.render(this.overlay.scene, this.overlay.camera);
     }
+  }
+
+  /** Strings/ropes between characters, e.g. a floating baby on a leash. */
+  partWorld(id, part) {
+    if (Array.isArray(id)) return new THREE.Vector3(...id);
+    const c = this.characters[id];
+    const v = new THREE.Vector3();
+    if (!c) return v;
+    if (part === 'handL' || part === 'handR') c.arms[part.slice(-1)].hand.getWorldPosition(v);
+    else if (part === 'foot' || part === 'shoe') { c.legs.L.knee.getWorldPosition(v); v.y -= c.dims.lowerLeg * 0.85; }
+    else if (part === 'waist') c.hips.getWorldPosition(v);
+    else c.head.getWorldPosition(v);
+    return v;
+  }
+
+  updateTethers(s, t) {
+    this.tetherPool ||= [];
+    const list = (s.tethers || []).filter((e) => t >= (e.t0 ?? -1e9) && t < (e.t1 ?? 1e9));
+    while (this.tetherPool.length < list.length) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 6), new THREE.MeshStandardMaterial({ color: '#f5f5f5', roughness: 0.6 }));
+      m.castShadow = true; this.scene.add(m); this.tetherPool.push(m);
+    }
+    this.tetherPool.forEach((m, i) => {
+      const e = list[i];
+      m.visible = !!e;
+      if (!e) return;
+      const a = this.partWorld(e.a, e.aPart || 'handR');
+      const b = this.partWorld(e.b, e.bPart || 'waist');
+      const len = a.distanceTo(b);
+      m.position.copy(a).add(b).multiplyScalar(0.5);
+      m.scale.set(e.r || 0.025, len, e.r || 0.025);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+      m.material.color.set(e.color || '#f5f5f5');
+    });
   }
 
   updateProps(s, t) {
@@ -368,7 +408,7 @@ export class StoryPlayer {
     for (const id of ids) {
       if (!this.characters[id]) continue;
       const p = this.positionAt(s, id, t);
-      v.x += p.x; v.z += p.z; n++;
+      v.x += p.x; v.z += p.z; v.y += p.y || 0; n++;
     }
     if (n) v.divideScalar(n);
     const one = ids.length === 1 ? this.characters[ids[0]] : null;
@@ -380,7 +420,7 @@ export class StoryPlayer {
       return v;
     }
     const focus = one ? (one.kind === 'creature' ? one.height * 0.62 : one.height - 0.45) : 1.25;
-    v.y = focus;
+    v.y = focus + (n ? v.y : 0);
     if (shot.offset) { v.x += shot.offset[0]; v.y += shot.offset[1]; v.z += shot.offset[2]; }
     return v;
   }

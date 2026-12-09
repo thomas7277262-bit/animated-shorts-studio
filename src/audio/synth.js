@@ -250,6 +250,8 @@ export const MOODS = {
   city:      { bpm: 112, root: 48, scale: [0, 2, 4, 5, 7, 9, 11], prog: [5, 3, 0, 4], lead: 'pluck', drums: true },
   tense:     { bpm: 96, root: 45, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 6, 4], lead: 'pizz', drums: true },
   suspense:  { bpm: 88, root: 40, scale: [0, 1, 3, 5, 7, 8, 10], prog: [0, 0, 5, 6], lead: 'pizz', drums: true },
+  // light, bouncy story-channel bed: marimba-like plucks, soft kick + clap
+  playful:   { bpm: 116, root: 55, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 5, 3, 4], lead: 'marimba', drums: true },
   calm:      { bpm: 84, root: 52, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 4, 5, 3], lead: 'lute', drums: false },
 };
 
@@ -311,6 +313,13 @@ export function generateMusic(duration, moodName = 'adventure', seed = 1, sr = S
       const d = useMotif ? motif[(k + (b % 4 === 3 ? 2 : 0)) % 8] : [0, 2, 4, 2][k % 4];
       const f = midiHz(deg(chord + d, 1));
       if (rng.chance(0.12)) continue;
+      if (mood.lead === 'marimba') {
+        // sine + 4th harmonic with a quick decay: woody, friendly mallet sound
+        const m = new Float32Array(Math.floor(0.35 * sr));
+        for (let i = 0; i < m.length; i++) { const t = i / sr; m[i] = (Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(2 * Math.PI * f * 4 * t) * Math.exp(-t * 40)) * Math.exp(-t * 9) * Math.min(1, t / 0.002); }
+        add(out, m, (t0 + k * beat * 0.5) * sr, 0.2);
+        continue;
+      }
       const len = mood.lead === 'pizz' ? 0.18 : 0.5;
       const pl = ks(f, len, sr, rng, mood.lead === 'lute' ? 0.995 : 0.993, mood.lead === 'pizz' ? 0.3 : 0.5);
       add(out, pl, (t0 + k * beat * 0.5) * sr, mood.lead === 'pizz' ? 0.22 : 0.17);

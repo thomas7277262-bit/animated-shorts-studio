@@ -18,11 +18,12 @@ const DEFAULT_CAST = {
   castle: ['king', 'knight', 'bob'], village: ['bob', 'lily', 'wizard'], battlefield: ['knight', 'dragon', 'bob'],
   school: ['teacher', 'max', 'lily'], house: ['bob', 'max', 'lily'], city: ['bob', 'lily', 'max'],
   forest: ['noah', 'mia', 'pete'], mountains: ['noah', 'rook', 'mia'], factory: ['zed', 'noah', 'mayor'],
+  suburb: ['dex', 'mayorT', 'baker'], room: ['dex', 'mom', 'grandpa'],
 };
 
-const SECOND_SETTING = { castle: 'village', village: 'castle', battlefield: 'castle', school: 'house', house: 'city', city: 'house', forest: 'village', mountains: 'forest', factory: 'city' };
+const SECOND_SETTING = { castle: 'village', village: 'castle', battlefield: 'castle', school: 'house', house: 'city', city: 'house', forest: 'village', mountains: 'forest', factory: 'city', suburb: 'room', room: 'suburb' };
 
-const MOOD = { castle: 'medieval', village: 'medieval', battlefield: 'adventure', school: 'comedy', house: 'comedy', city: 'city', forest: 'adventure', mountains: 'adventure', factory: 'city' };
+const MOOD = { castle: 'medieval', village: 'medieval', battlefield: 'adventure', school: 'comedy', house: 'comedy', city: 'city', forest: 'adventure', mountains: 'adventure', factory: 'city', suburb: 'comedy', room: 'comedy' };
 
 const POOLS = {
   medieval: {

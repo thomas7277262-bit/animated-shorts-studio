@@ -65,14 +65,15 @@ export function buildTimeline(storyboard, opts = {}) {
     const id = lineId(si, bi);
     let timing = null;
     if (b.line && b.line.text) timing = timings[id] || estimateLineTiming(b.line.text);
-    const speech = timing ? LEAD_IN + timing.duration + PAD_AFTER : 0;
-    const dur = Math.max(b.minDuration || 1.0, speech);
+    // prerecorded narration gives each beat a fixed slot (start of this line to start of the next)
+    const speech = timing ? (timing.slot ?? LEAD_IN + timing.duration + PAD_AFTER) : 0;
+    const dur = timing?.slot ?? Math.max(b.minDuration || 1.0, speech);
     beatInfo.push({ si, bi, id, timing, dur, speech });
   }));
 
   // 2) stretch to the requested total duration (never squash speech)
   let total = beatInfo.reduce((a, b) => a + b.dur, 0);
-  if (target && total < target) {
+  if (target && total < target && !opts.fixedSlots) {
     const extra = target - total;
     const w = beatInfo.reduce((a, b) => a + b.dur, 0);
     for (const b of beatInfo) b.dur += extra * (b.dur / w);
@@ -96,6 +97,7 @@ export function buildTimeline(storyboard, opts = {}) {
       envOptions: sc.envOptions, lighting: sc.lighting || 'day', weather: sc.weather || null, ambience: sc.ambience || null, music: sc.music || null,
       props: (sc.props || []).map((p, i) => ({ id: p.id || `p${i}`, ...p })),
       lightningTimes: [],
+      tethers: (sc.tethers || []).map((e) => ({ ...e })),
     };
     if (si > 0 && scene.transitionIn.type !== 'cut') sfx.push({ t: clock - 0.12, name: 'swoosh', gain: 0.5 });
     for (const c of sc.cast) scene.tracks[c.id] = [];
@@ -143,6 +145,7 @@ export function buildTimeline(storyboard, opts = {}) {
         scene.comic.push({ text: c.text, at: c.at, color: c.color, size: c.size, t0: at(c.when), t1: at(c.when) + (c.dur || 1.0) });
         sfx.push({ t: at(c.when), name: 'pop', gain: 0.7 });
       }
+      for (const e of b.tethers || []) scene.tethers.push({ ...e, t0: at(e.at), t1: at(e.end ?? 1) });
       for (const s of b.sfx || []) sfx.push({ t: at(s.when), name: s.name, gain: s.gain ?? 0.8 });
       for (const d of b.destroy || []) {
         const prop = scene.props.find((p) => p.id === d.prop);
@@ -154,7 +157,7 @@ export function buildTimeline(storyboard, opts = {}) {
       }
 
       if (info.timing) {
-        const start = b0 + LEAD_IN;
+        const start = b0 + (info.timing.lead ?? LEAD_IN);
         lines.push({
           id: info.id, speaker: b.line.speaker || 'narrator', text: b.line.text,
           start, end: start + info.timing.duration,

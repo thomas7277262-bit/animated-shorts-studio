@@ -17,10 +17,11 @@ import { generateStory } from '../src/story/generator.js';
 import { buildTimeline, collectLines } from '../src/story/timeline.js';
 import { generateMusic, sfx as makeSfx, mix, encodeWav, ambience, SR } from '../src/audio/synth.js';
 import { synthLine } from './tts.js';
+import { narrationTimings } from './narration.js';
 import { buildAss } from './subtitles.js';
 import { renderVideo } from './frames.js';
 import { verifyVideo } from './verify.js';
-import { run, have, log } from './util.js';
+import { run, have, log, decodeAudio } from './util.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -31,6 +32,7 @@ const { values: opt } = parseArgs({
     'sfx-volume': { type: 'string' },
     captions: { type: 'string' },
     storyboard: { type: 'string' },
+    narration: { type: 'string' },
     'storyboard-b64': { type: 'string' },
     idea: { type: 'string' },
     characters: { type: 'string' },
@@ -54,7 +56,7 @@ const { values: opt } = parseArgs({
 const RES = { '720p': [720, 1280], '1080p': [1080, 1920], '1440p': [1440, 2560], '4k': [2160, 3840] };
 
 async function main() {
-  for (const tool of ['ffmpeg', 'ffprobe', 'espeak-ng']) if (!have(tool)) throw new Error(`${tool} is not installed (see docs/SETUP.md)`);
+  for (const tool of ['ffmpeg', 'ffprobe', ...(opt.narration ? [] : ['espeak-ng'])]) if (!have(tool)) throw new Error(`${tool} is not installed (see docs/SETUP.md)`);
   const [width, height] = RES[opt.res] || RES['1080p'];
   const fps = Number(opt.fps);
   const outFile = path.resolve(opt.out);
@@ -64,7 +66,8 @@ async function main() {
 
   // 1. storyboard
   let sb;
-  if (opt.storyboard) sb = JSON.parse(fs.readFileSync(opt.storyboard, 'utf8'));
+  if (opt.storyboard && /\.m?js$/.test(opt.storyboard)) sb = structuredClone((await import(path.resolve(opt.storyboard))).default);
+  else if (opt.storyboard) sb = JSON.parse(fs.readFileSync(opt.storyboard, 'utf8'));
   else if (opt['storyboard-b64']) sb = JSON.parse(Buffer.from(opt['storyboard-b64'], 'base64').toString('utf8'));
   else if (opt.demo) sb = structuredClone(opt['demo-name'] === 'stickman' ? DEMO_STORYBOARD : DEMO_GIANT);
   else sb = generateStory({ idea: opt.idea || '', characters: opt.characters ? opt.characters.split(',') : undefined, duration: Number(opt.duration || 30), seed: Number(opt.seed || Date.now() % 100000) });
@@ -90,7 +93,16 @@ async function main() {
   // 3. voices (TTS) – speed up a little if the story is longer than the target
   const lines = collectLines(sb);
   let speed = 1, timings, timeline;
-  for (let pass = 0; pass < 3; pass++) {
+  if (opt.narration) {
+    // one prerecorded voice track + word alignment (see stories/*/align.py)
+    const nj = JSON.parse(fs.readFileSync(opt.narration, 'utf8'));
+    const dir = path.dirname(opt.narration);
+    const wav = path.resolve(dir, nj.audio || ['narration.wav', 'narration.mp3'].find((f) => fs.existsSync(path.join(dir, f))) || 'narration.wav');
+    const pcm = decodeAudio(wav, SR);
+    timings = narrationTimings(sb, nj, { pcm, sr: SR, audioDuration: pcm.length / SR });
+    timeline = buildTimeline(sb, { lineTimings: timings, fps, width, height, fixedSlots: true });
+  }
+  for (let pass = 0; pass < 3 && !opt.narration; pass++) {
     timings = {};
     for (const l of lines) timings[l.id] = synthLine(l, { narratorVoice: sb.narratorVoice, speedFactor: speed, workDir });
     timeline = buildTimeline(sb, { lineTimings: timings, fps, width, height });
@@ -127,7 +139,7 @@ async function main() {
   for (const s of timeline.sfx) clips.push({ pcm: makeSfx(s.name), at: s.t, gain: (s.gain ?? 0.8) * 0.55 * sfxVolume, duck: true });
   for (const s of timeline.scenes) if (s.ambience) clips.push({ pcm: ambience(s.ambience, s.end - s.start + 0.6, SR, s.index + 1), at: Math.max(0, s.start - 0.3), gain: 0.25 * sfxVolume, duck: true });
   const mixStats = {};
-  const audio = mix({ duration: timeline.duration, music, musicGain: timeline.music.gain, clips, speech: timeline.lines, stats: mixStats });
+  const audio = mix({ duration: timeline.duration, music, musicGain: timeline.music.gain, clips, speech: timeline.lines, stats: mixStats, duck: sb.musicDuck ?? 0.25 });
   const voiceStem = new Float32Array(Math.floor(timeline.duration * SR));
   for (const line of timeline.lines) { const p = timings[line.id].pcm, o = Math.round(line.start * SR); for (let i = 0; i < p.length && o + i < voiceStem.length; i++) voiceStem[o + i] += p[i]; }
   const audioFile = path.join(workDir, 'audio.wav');

@@ -211,6 +211,48 @@ export const ACTIONS = {
     });
   },
 
+  // floating while laughing: legs dangle and kick, arms flap
+  floatLaugh: (t) => {
+    const b = sin(t * 14);
+    return pose({
+      lean: -10 + b * 4, headNod: -14 + b * 6, headTilt: sin(t * 3) * 6, bodyY: 0,
+      armL: { raise: 60 + sin(t * 5) * 20, fwd: 30, elbow: 60 }, armR: { raise: 60 + sin(t * 5 + 2) * 20, fwd: 30, elbow: 60 },
+      legL: { fwd: 15 + sin(t * 6) * 15, knee: 30 + sin(t * 6) * 15 }, legR: { fwd: 15 - sin(t * 6) * 15, knee: 30 - sin(t * 6) * 15 },
+    });
+  },
+  // reaching straight up with one hand (grabbing a shoe overhead)
+  reachUp: (t) => pose({
+    ...breathe(t, 0.4), headNod: -25, lean: -4,
+    armR: { raise: 172, fwd: 0, elbow: 0 }, armL: { raise: 40, fwd: 20, elbow: 40 },
+    legR: { knee: 0 }, legL: { fwd: -10, knee: 10 },
+  }),
+  // tug-of-war: lean back, both arms up and forward
+  pull: (t) => {
+    const h = sin(t * 7) * 0.5 + 0.5;
+    return pose({
+      lean: -18 - h * 6, headNod: -20, hipDrop: -0.12, bodyY: 0,
+      armL: { raise: 25, fwd: 140, elbow: 10 }, armR: { raise: 25, fwd: 140, elbow: 10 },
+      legL: { fwd: 30, knee: 25 }, legR: { fwd: -15, knee: 20 },
+    });
+  },
+  // face-first dive (into a punch bowl)
+  dive: (t, d) => {
+    const u = easeOutBack(clamp(t / 0.35, 0, 1));
+    return pose({
+      fall: u * (PI / 2) * 0.85, bodyY: 0.1,
+      armL: { raise: 160 * u, elbow: 10 }, armR: { raise: 160 * u, elbow: 10 },
+      legL: { fwd: -30 * u + sin(t * 18) * 15 * (t > 0.4 ? 1 : 0), knee: 40 }, legR: { fwd: -40 * u - sin(t * 18) * 15 * (t > 0.4 ? 1 : 0), knee: 30 },
+    });
+  },
+  sitLaugh: (t) => {
+    const b = sin(t * 14);
+    return pose({
+      hipDrop: -0.45, lean: -16 + b * 5, headNod: -16 + b * 6,
+      legL: { fwd: 85 + b * 8, knee: 85 }, legR: { fwd: 85 - b * 8, knee: 85 },
+      armL: { raise: 30, fwd: 45, elbow: 110 }, armR: { raise: 30, fwd: 45, elbow: 110 },
+    });
+  },
+
   dizzy: (t) => pose({
     sway: sin(t * 4) * 12, roll: sin(t * 4) * 0.08, headTilt: sin(t * 4 + 1) * 15, lean: cos(t * 3) * 6,
     armL: { raise: 40 + sin(t * 4) * 20, elbow: 20 }, armR: { raise: 40 - sin(t * 4) * 20, elbow: 20 },

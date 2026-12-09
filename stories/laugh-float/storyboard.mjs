@@ -17,9 +17,9 @@ export default {
   title: 'In This Town, Laughing Makes You Float',
   seed: 21,
   mood: 'playful',
-  musicVolume: 0.6,
+  musicVolume: 0.26,
   musicDuck: 0.55,
-  sfxVolume: 0.9,
+  sfxVolume: 0.7,
   captionStyle: 'lime',
   characters: ['dex', 'mayorT', 'baker', 'gym', 'baby', 'mom', 'grandpa', 'ava', 'milo', 'statue'],
   scenes: [

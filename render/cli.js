@@ -46,6 +46,7 @@ const { values: opt } = parseArgs({
     'voice-volume': { type: 'string' },
     mood: { type: 'string' },
     'no-music': { type: 'boolean' },
+    'music-file': { type: 'string' },
     'no-subs': { type: 'boolean' },
     seed: { type: 'string' },
     'skip-build': { type: 'boolean' },
@@ -119,7 +120,14 @@ async function main() {
 
   // 4. audio mix
   let music = null;
-  if (!opt['no-music']) {
+  if (opt['music-file'] && !opt['no-music']) {
+    // your own (licensed) track: looped to the video length, faded out at the end
+    const src = decodeAudio(path.resolve(opt['music-file']), SR);
+    music = new Float32Array(Math.floor((timeline.duration + 0.5) * SR));
+    for (let i = 0; i < music.length; i++) music[i] = src[i % src.length];
+    const fo = Math.floor(1.2 * SR);
+    for (let i = 0; i < fo; i++) music[music.length - 1 - i] *= i / fo;
+  } else if (!opt['no-music']) {
     // music follows the mood of each scene (consecutive scenes share one piece)
     music = new Float32Array(Math.floor((timeline.duration + 0.5) * SR));
     const segs = [];
@@ -145,7 +153,7 @@ async function main() {
   const audioFile = path.join(workDir, 'audio.wav');
   fs.writeFileSync(audioFile, encodeWav(audio, SR));
   if (opt['audio-only']) { log(`Audio-only: voice is ${mixStats.voiceOverBackgroundDb.toFixed(1)} dB above music+effects during speech → ${audioFile}`); return; }
-  log(`Audio: music "${timeline.music.mood}", ${timeline.sfx.length} sound effects, ${timeline.lines.length} voice clips`);
+  log(`Audio: music ${opt['no-music'] ? 'off' : opt['music-file'] ? `file ${opt['music-file']}` : `"${timeline.music.mood}"`}, ${timeline.sfx.length} sound effects, ${timeline.lines.length} voice clips`);
 
   // 5. subtitles
   const assFile = path.join(workDir, 'subs.ass');
